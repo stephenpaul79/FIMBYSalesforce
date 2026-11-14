@@ -3,15 +3,13 @@
  * for each content type. Output is wrapped in the Apex branded email shell.
  *
  * Structure (top to bottom):
- *   1. By the numbers (resolution + cross-FIMBY encouragement line)
- *   2. Feed cards (stories / asks / offers / events / bulk buys / library items + skills)
- *   3. Anchor card (single slot — OTD record when today matches, otherwise an
+ *   1. Feed cards (stories / asks / offers / events / bulk buys / library items + skills)
+ *   2. Anchor card (single slot — OTD record when today matches, otherwise an
  *      evergreen reflection record cycled deterministically by dayOfYear)
  *
- * Send gate is feed-card-only: the resolution and anchor card never on their own
- * justify a send. When zero feed-card sections render the builder reports
- * isEmpty = true and the batch writes a Skipped log row instead of enqueuing
- * the queueable.
+ * Send gate is feed-card-only: the anchor card never on its own justifies a send.
+ * When zero feed-card sections render the builder reports isEmpty = true and the
+ * batch writes a Skipped log row instead of enqueuing the queueable.
  */
 public without sharing class FimbyDigestEmailBuilder {
 
@@ -67,8 +65,8 @@ public without sharing class FimbyDigestEmailBuilder {
      * to hide blocked neighbours' content from recipients on either side of a block. The
      * 5-arg signature delegates here with an empty set (NOT IN :emptySet matches all rows).
      * The exclusion flows into each section's count query too, so "and N more" counts never
-     * include hidden authors. Resolution + cross-FIMBY rollups and the anchor card stay
-     * unfiltered by design — they are counts / evergreen content with no PII.
+     * include hidden authors. The anchor card stays unfiltered by design — it is
+     * evergreen content with no PII.
      */
     public static DigestResult buildDigestContent(
         Id neighbourhoodId, String neighbourhoodName,
@@ -95,8 +93,7 @@ public without sharing class FimbyDigestEmailBuilder {
         DigestResult result = new DigestResult();
         Set<Id> excluded = excludedAuthorContactIds != null ? excludedAuthorContactIds : new Set<Id>();
 
-        // Feed cards build first so feedCardCount is known before the resolution section —
-        // the "Good things happening" rollup is gated against what this email already shows.
+        // Feed cards build first so the send gate can use the count before the anchor card.
         String storiesHtml = buildStoriesSection(neighbourhoodId, windowStartDt, windowEndDt, excluded);
         String asksOffersHtml = buildAsksOffersSection(neighbourhoodId, windowStartDt, windowEndDt, excluded);
         String eventsHtml = buildEventsSection(neighbourhoodId, windowStartDt, windowEndDt, excluded);
@@ -114,10 +111,9 @@ public without sharing class FimbyDigestEmailBuilder {
             return result;
         }
 
-        String resolutionHtml = buildResolutionSection(neighbourhoodId, frequency, windowStartDt, windowEndDt, feedCardCount);
         String anchorHtml = buildAnchorCard();
 
-        result.html = resolutionHtml + storiesHtml + asksOffersHtml + eventsHtml
+        result.html = storiesHtml + asksOffersHtml + eventsHtml
             + bulkBuysHtml + libraryHtml + anchorHtml;
         return result;
     }
@@ -128,185 +124,6 @@ public without sharing class FimbyDigestEmailBuilder {
         public Boolean isEmpty = true;
         @TestVisible
         public List<String> selectedItemSummaries = new List<String>();
-    }
-
-    /* ---------------------------------------------------------------
-     * By the numbers — local resolution + cross-FIMBY encouragement
-     * --------------------------------------------------------------- */
-
-    private static String buildResolutionSection(Id nhId, String frequency, Datetime startDt, Datetime endDt, Integer feedCardCount) {
-        Integer fulfilledAsks = [
-            SELECT COUNT() FROM Needs_Offers__c
-            WHERE Neighbourhood__c = :nhId
-              AND RecordType.DeveloperName = 'Need'
-              AND Status__c = 'Completed (Offer Accepted / Need Met)'
-              AND Closed_Date__c >= :startDt AND Closed_Date__c < :endDt
-            WITH SYSTEM_MODE
-        ];
-        Integer completedLoans = [
-            SELECT COUNT() FROM Loaned_Item__c
-            WHERE Library_Item__r.Neighbourhood__c = :nhId
-              AND Status__c = 'Returned'
-              AND LastModifiedDate >= :startDt AND LastModifiedDate < :endDt
-            WITH SYSTEM_MODE
-        ];
-
-        CrossFimbyStat cross = getCrossFimbyStat(frequency, startDt, endDt);
-        Boolean showCross = shouldShowCrossFimby(cross.count, feedCardCount);
-
-        List<String> lines = new List<String>();
-        if (fulfilledAsks > 0) {
-            lines.add(fulfilledAsks == 1
-                ? '1 ask was answered by a neighbour.'
-                : fulfilledAsks + ' asks were answered by neighbours.');
-        }
-        if (completedLoans > 0) {
-            lines.add(completedLoans == 1
-                ? '1 borrowed thing made its way home again.'
-                : completedLoans + ' borrowed things made their way home again.');
-        }
-        if (showCross) {
-            lines.add(cross.line);
-        }
-
-        if (lines.isEmpty()) {
-            return '';
-        }
-
-        String timePhrase = resolveCrossFimbyTimePhrase(frequency, startDt, endDt);
-        return buildSectionHeader('Good things happening ' + timePhrase, EARTH_SAGE)
-            + buildResolutionProse(lines);
-    }
-
-    /**
-     * @description Renders the "Good things happening" lines in a plain white card that matches
-     * the other digest sections: a gentle italic intro caption followed by the count lines as
-     * encouraging sentences. The dynamic timeframe lives in the section title, so the prose
-     * carries no time reference of its own.
-     */
-    private static String buildResolutionProse(List<String> lines) {
-        String body = '<p style="margin:0 0 10px;' + FimbyEmailHtmlBuilder.F
-            + 'font-size:13px;font-style:italic;color:' + TEXT_SECONDARY + ';">small kindnesses, close to home</p>';
-        for (String line : lines) {
-            body += '<p style="margin:0 0 6px;' + FimbyEmailHtmlBuilder.F
-                + 'font-size:14px;line-height:1.6;color:' + TEXT_BODY + ';">' + line + '</p>';
-        }
-        return '<table cellpadding="0" cellspacing="0" border="0" width="600" '
-            + 'style="max-width:600px;width:100%;margin-bottom:12px;border-radius:8px;'
-            + 'border:1px solid ' + BORDER_LIGHT + ';background-color:' + BG_CARD + ';">'
-            + '<tr><td style="padding:14px 18px;">'
-            + body
-            + '</td></tr></table>';
-    }
-
-    /**
-     * @description The platform-wide zoom-out line is only additive when it reflects MORE
-     * activity than this email already shows as feed cards. When it doesn't, the line just
-     * re-counts content already visible below it (e.g. "across FIMBY, 1 neighbour shared a
-     * piece of their life" sitting next to that same single story), so it is suppressed.
-     */
-    @TestVisible
-    private static Boolean shouldShowCrossFimby(Integer crossCount, Integer feedCardCount) {
-        return crossCount != null && crossCount > feedCardCount;
-    }
-
-    /**
-     * @description Carries the chosen cross-FIMBY metric's count alongside its formatted
-     * line so the caller can compare the platform-wide count to the local tally before
-     * deciding whether to render it.
-     */
-    @TestVisible
-    private class CrossFimbyStat {
-        @TestVisible Integer count;
-        @TestVisible String line;
-        CrossFimbyStat(Integer count, String line) {
-            this.count = count;
-            this.line = line;
-        }
-    }
-
-    /**
-     * @description Picks one of four cross-FIMBY aggregate metrics at random and returns its
-     * count plus the formatted line. Count 0 / blank line when nothing happened. Counts are
-     * platform-wide and contain no PII — cross-neighbourhood scoping is intentional.
-     */
-    @TestVisible
-    private static CrossFimbyStat getCrossFimbyStat(String frequency, Datetime startDt, Datetime endDt) {
-        try {
-            Integer variant = Math.mod(Math.abs(Crypto.getRandomInteger()), 4);
-            Integer count;
-
-            if (variant == 0) {
-                count = [
-                    SELECT COUNT() FROM Needs_Offers__c
-                    WHERE RecordType.DeveloperName = 'Offer'
-                      AND CreatedDate >= :startDt AND CreatedDate < :endDt
-                    WITH SYSTEM_MODE
-                ];
-            } else if (variant == 1) {
-                count = [
-                    SELECT COUNT() FROM Needs_Offers__c
-                    WHERE RecordType.DeveloperName = 'Need'
-                      AND Status__c = 'Completed (Offer Accepted / Need Met)'
-                      AND Closed_Date__c >= :startDt AND Closed_Date__c < :endDt
-                    WITH SYSTEM_MODE
-                ];
-            } else if (variant == 2) {
-                count = [
-                    SELECT COUNT() FROM Loaned_Item__c
-                    WHERE CreatedDate >= :startDt AND CreatedDate < :endDt
-                    WITH SYSTEM_MODE
-                ];
-            } else {
-                count = [
-                    SELECT COUNT() FROM Story__c
-                    WHERE CreatedDate >= :startDt AND CreatedDate < :endDt
-                    WITH SYSTEM_MODE
-                ];
-            }
-
-            if (count == null || count == 0) {
-                return new CrossFimbyStat(0, '');
-            }
-            return new CrossFimbyStat(count, formatCrossFimbyLine(variant, count));
-        } catch (Exception e) {
-            return new CrossFimbyStat(0, '');
-        }
-    }
-
-    /**
-     * @description Formats one cross-FIMBY aggregate line. The timeframe lives in the section
-     * title, so the line carries none of its own. The real count is always shown (even for 1)
-     * so it reads as a count, with singular/plural grammar so a value of 1 never reads
-     * "1 stories were shared".
-     */
-    @TestVisible
-    private static String formatCrossFimbyLine(Integer variant, Integer count) {
-        Boolean isOne = (count == 1);
-        String body;
-        if (variant == 0) {
-            body = isOne
-                ? '{n} neighbour set something out for whoever needed it.'
-                : '{n} neighbours set something out for whoever needed it.';
-        } else if (variant == 1) {
-            body = isOne
-                ? '{n} ask was met by someone close by.'
-                : '{n} asks were met by someone close by.';
-        } else if (variant == 2) {
-            body = isOne
-                ? '{n} thing was passed from one neighbour to the next.'
-                : '{n} things were passed from one neighbour to the next.';
-        } else {
-            body = isOne
-                ? '{n} neighbour shared a piece of their life.'
-                : '{n} neighbours shared a piece of their life.';
-        }
-        return ('across FIMBY, ' + body).replace('{n}', String.valueOf(count));
-    }
-
-    @TestVisible
-    private static String resolveCrossFimbyTimePhrase(String frequency, Datetime startDt, Datetime endDt) {
-        return resolveTimePhrase(frequency, startDt, endDt);
     }
 
     public static final String TIME_PHRASE_RECOVERY = 'since we last wrote';

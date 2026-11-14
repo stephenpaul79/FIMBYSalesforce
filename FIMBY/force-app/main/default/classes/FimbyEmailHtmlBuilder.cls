@@ -349,7 +349,7 @@ public without sharing class FimbyEmailHtmlBuilder {
                 + '<td class="nh-greet" style="vertical-align:middle;white-space:nowrap;padding-right:12px;">' + greetingHtml + '</td>'
                 + '<td class="nh-badge" align="right" style="vertical-align:middle;white-space:nowrap;">' + nhBadgeHtml + '</td>'
                 + '</tr></table>'
-                + '<p style="margin:12px 0 0;' + F + 'font-size:20px;font-weight:600;color:' + TEXT_HEADING + ';">'
+                + '<p style="margin:12px 0 0;' + F + 'font-size:15px;line-height:1.4;color:' + TEXT_HEADING + ';">'
                 + safeHeaderTitle + '</p>'
                 + intentHtml
                 + '</td></tr>';

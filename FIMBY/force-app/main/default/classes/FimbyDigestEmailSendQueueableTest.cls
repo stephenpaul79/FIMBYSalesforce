@@ -4,19 +4,19 @@ private class FimbyDigestEmailSendQueueableTest {
     @IsTest
     static void resolveDigestHeaderTitle_daily_scalesWithItemCount() {
         System.assertEquals(
-            'Something your neighbour shared yesterday',
+            'Here is something your neighbour shared yesterday.',
             FimbyDigestEmailSendQueueable.resolveDigestHeaderTitle('Daily', 1)
         );
         System.assertEquals(
-            'A couple things your neighbours shared yesterday',
+            'Here are a couple things your neighbours shared yesterday.',
             FimbyDigestEmailSendQueueable.resolveDigestHeaderTitle('Daily', 2)
         );
         System.assertEquals(
-            'A few things your neighbours shared yesterday',
+            'Here are a few things your neighbours shared yesterday.',
             FimbyDigestEmailSendQueueable.resolveDigestHeaderTitle('Daily', 3)
         );
         System.assertEquals(
-            'A few things your neighbours shared yesterday',
+            'Here are a few things your neighbours shared yesterday.',
             FimbyDigestEmailSendQueueable.resolveDigestHeaderTitle('Daily', 10)
         );
     }
@@ -24,15 +24,15 @@ private class FimbyDigestEmailSendQueueableTest {
     @IsTest
     static void resolveDigestHeaderTitle_weekly_scalesWithItemCount() {
         System.assertEquals(
-            'Something your neighbour shared this week',
+            'Here is something your neighbour shared this week.',
             FimbyDigestEmailSendQueueable.resolveDigestHeaderTitle('Weekly', 1)
         );
         System.assertEquals(
-            'A couple things your neighbours shared this week',
+            'Here are a couple things your neighbours shared this week.',
             FimbyDigestEmailSendQueueable.resolveDigestHeaderTitle('Weekly', 2)
         );
         System.assertEquals(
-            'A few things your neighbours shared this week',
+            'Here are a few things your neighbours shared this week.',
             FimbyDigestEmailSendQueueable.resolveDigestHeaderTitle('Weekly', 5)
         );
     }
@@ -219,19 +219,19 @@ private class FimbyDigestEmailSendQueueableTest {
     static void resolveDigestHeaderTitle_longWindow_usesRecoveryPhrase() {
         Datetime endAt = Datetime.newInstanceGmt(2026, 1, 20, 11, 0, 0);
         System.assertEquals(
-            'A few things your neighbours shared since we last wrote',
+            'Here are a few things your neighbours shared since we last wrote.',
             FimbyDigestEmailSendQueueable.resolveDigestHeaderTitle('Daily', 4, endAt.addDays(-5), endAt)
         );
         System.assertEquals(
-            'A few things your neighbours shared yesterday',
+            'Here are a few things your neighbours shared yesterday.',
             FimbyDigestEmailSendQueueable.resolveDigestHeaderTitle('Daily', 4, endAt.addHours(-24), endAt)
         );
         System.assertEquals(
-            'Something your neighbour shared this week',
+            'Here is something your neighbour shared this week.',
             FimbyDigestEmailSendQueueable.resolveDigestHeaderTitle('Weekly', 1, endAt.addDays(-7), endAt)
         );
         System.assertEquals(
-            'Something your neighbour shared since we last wrote',
+            'Here is something your neighbour shared since we last wrote.',
             FimbyDigestEmailSendQueueable.resolveDigestHeaderTitle('Weekly', 1, endAt.addDays(-14), endAt)
         );
     }

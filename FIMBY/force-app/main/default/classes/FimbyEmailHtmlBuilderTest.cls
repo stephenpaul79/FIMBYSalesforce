@@ -710,6 +710,10 @@ private class FimbyEmailHtmlBuilderTest {
             'Badge row carries the classes that stack it on phones');
         System.assert(result.contains('.nh-greet,.nh-badge{display:block!important'),
             'Phone media query stacks the neighbourhood badge under the greeting');
+        System.assert(result.contains('font-size:15px;line-height:1.4;color:'),
+            'Digest headline matches the greeting size and weight');
+        System.assert(!result.contains('font-size:20px;font-weight:600'),
+            'Digest headline does not use the large subject heading');
     }
 
     @IsTest

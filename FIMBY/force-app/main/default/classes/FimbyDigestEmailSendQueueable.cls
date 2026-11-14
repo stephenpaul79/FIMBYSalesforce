@@ -264,11 +264,6 @@ public without sharing class FimbyDigestEmailSendQueueable implements Queueable 
         Map<Id, String> lastNameByUser = new Map<Id, String>();
         loadUserNames(currentChunk, firstNameByUser, lastNameByUser);
 
-        Boolean isSaturday = isSaturdayNow();
-        String saturdayFooter = isSaturday
-            ? '<p style="color:#6B6B6B;font-size:13px;font-style:italic;text-align:center;padding:12px 0;">Tomorrow\'s Sunday, so we\'ll be quiet. See you Monday.</p>'
-            : '';
-
         List<Messaging.SingleEmailMessage> emails = new List<Messaging.SingleEmailMessage>();
         List<Id> emailUserIds = new List<Id>();
         List<String> failureLines = new List<String>();
@@ -280,9 +275,7 @@ public without sharing class FimbyDigestEmailSendQueueable implements Queueable 
                     frequency, cohort.contentItemCount, windowStartAt, windowEndAt
                 );
                 String firstName = firstNameByUser.get(userId);
-                String fullContent = cohort.contentHtml + saturdayFooter;
-
-                String html = buildDigestHtml(fullContent, digestSubject, headerTitle, firstName);
+                String html = buildDigestHtml(cohort.contentHtml, digestSubject, headerTitle, firstName);
 
                 Messaging.SingleEmailMessage email = new Messaging.SingleEmailMessage();
                 email.setTargetObjectId(userId);
@@ -515,6 +508,7 @@ public without sharing class FimbyDigestEmailSendQueueable implements Queueable 
                 ids.add(Id.valueOf(idPart));
             } catch (Exception e) {
                 // Malformed id token; skip.
+                continue;
             }
         }
         return ids;
@@ -579,8 +573,8 @@ public without sharing class FimbyDigestEmailSendQueueable implements Queueable 
     }
 
     /**
-     * @description In-body H1 scales with feed-card count so a single-post digest does not read
-     * like a roundup. Daily and weekly cadences use the same 1 / 2 / 3+ pattern.
+     * @description In-body headline scales with feed-card count so a single-post digest does not
+     * read like a roundup. Each line is a full sentence. Daily and weekly use the same 1 / 2 / 3+ pattern.
      */
     @TestVisible
     private static String resolveDigestHeaderTitle(String frequency, Integer itemCount) {
@@ -605,24 +599,17 @@ public without sharing class FimbyDigestEmailSendQueueable implements Queueable 
             timePhrase = FimbyDigestEmailBuilder.TIME_PHRASE_RECOVERY;
         }
         if (n == 1) {
-            return 'Something your neighbour shared ' + timePhrase;
+            return 'Here is something your neighbour shared ' + timePhrase + '.';
         }
         if (n == 2) {
-            return 'A couple things your neighbours shared ' + timePhrase;
+            return 'Here are a couple things your neighbours shared ' + timePhrase + '.';
         }
-        return 'A few things your neighbours shared ' + timePhrase;
+        return 'Here are a few things your neighbours shared ' + timePhrase + '.';
     }
 
     @TestVisible
     private static String resolveLogCadence(String freq) {
         return FimbyDigestEmailBatch.resolveLogCadence(freq);
-    }
-
-    private static Boolean isSaturdayNow() {
-        Date today = Date.today();
-        Datetime dt = Datetime.newInstance(today.year(), today.month(), today.day());
-        String dayOfWeek = dt.format('u');
-        return dayOfWeek == '6';
     }
 
     @TestVisible
