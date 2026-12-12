@@ -612,7 +612,15 @@
     line-height: 1.4;
     /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
     touch-action: manipulation;
-    background: var(--fimby-surface-card, #FAF7F2);
+    background-color: var(--fimby-surface-card, #FAF7F2);
+    color: var(--fimby-text-primary);
+}
+
+.compose-input::placeholder,
+.block-input::placeholder,
+.report-textarea::placeholder {
+    color: var(--fimby-text-primary);
+    opacity: 1;
 }
 
 .compose-input:focus {
@@ -755,6 +763,8 @@ section[role="dialog"].slds-modal {
     font-size: 16px;
     font-family: inherit;
     outline: none;
+    background-color: var(--fimby-surface-input);
+    color: var(--fimby-text-primary);
 }
 
 .report-textarea {

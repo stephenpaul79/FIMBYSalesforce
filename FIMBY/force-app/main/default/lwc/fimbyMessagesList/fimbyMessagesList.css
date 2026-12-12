@@ -668,6 +668,13 @@
     border-radius: var(--fimby-radius-md);
     font-size: 16px;
     outline: none;
+    background-color: var(--fimby-surface-input);
+    color: var(--fimby-text-primary);
+}
+
+.contact-search-input::placeholder {
+    color: var(--fimby-text-primary);
+    opacity: 1;
 }
 
 .contact-search-input:focus {

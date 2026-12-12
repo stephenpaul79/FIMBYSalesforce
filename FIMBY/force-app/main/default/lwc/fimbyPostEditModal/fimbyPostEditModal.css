@@ -382,6 +382,8 @@
 
 .recurrence-interval-input {
     width: 72px;
+    background-color: var(--dxp-s-form-element-color-background, var(--dxp-g-root));
+    color: var(--dxp-s-form-element-text-color, var(--dxp-g-root-contrast));
 }
 
 .recurrence-frequency-select {

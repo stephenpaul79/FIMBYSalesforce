@@ -412,6 +412,13 @@
   --fimby-shadow-modal:      0 8px 24px rgba(0, 0, 0, 0.20);
 }
 
+/* Site head markup sets `color-scheme: light dark`, so native fields without
+   authored colours follow the device. A manual FIMBY theme must win over the
+   OS; Auto (no data-theme) keeps following the device. */
+:root[data-theme="light"] {
+  color-scheme: only light;
+}
+
 @media (max-width: 891px) {
   :root {
     --fimby-modal-scrim-band-bottom: calc(var(--fimby-bottom-nav-height) - var(--fimby-modal-scrim-seam-overlap));
@@ -681,6 +688,7 @@ flowruntime-lwc-body .slds-button_brand {
    of OS preference.
    ────────────────────────────────────────────────────────────────── */
 :root[data-theme="dark"] {
+  color-scheme: dark;
 
   /* ── Surfaces ───────────────────────────────────────────────── */
   --fimby-surface-page:     #14100D;

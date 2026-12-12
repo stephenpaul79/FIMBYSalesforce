@@ -42,6 +42,7 @@ Review before finishing or deploying any LWC change. Consider each item if it af
 - [ ] Every `background: var(--fimby-surface-card)` also has `box-shadow: var(--fimby-shadow-card)` (unless nested).
 - [ ] Sticky footers use shadow + radius — not flat strips.
 - [ ] Solid-colour backgrounds use `background-color:` not `background:` (Safari).
+- [ ] Native text-like inputs, textareas and selects set both `background-color` and `color` from theme tokens, with a `::placeholder` of `--fimby-text-primary` + `opacity: 1` (otherwise they follow the device scheme, not the FIMBY theme).
 - [ ] `backdrop-filter` paired with `-webkit-backdrop-filter`.
 - [ ] New colour tokens have `@property` registration in `fimby-tokens.css`.
 - [ ] Zero hardcoded colours — all `var(--fimby-*)`.

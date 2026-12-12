@@ -572,8 +572,14 @@
     line-height: 1.4;
     /* stylelint-disable-next-line plugin/no-unsupported-browser-features -- prevents double-tap zoom on compose */
     touch-action: manipulation;
-    background: var(--fimby-surface-card);
+    background-color: var(--fimby-surface-card);
+    color: var(--fimby-text-primary);
     box-sizing: border-box;
+}
+
+.compose-input::placeholder {
+    color: var(--fimby-text-primary);
+    opacity: 1;
 }
 
 .compose-input:focus {

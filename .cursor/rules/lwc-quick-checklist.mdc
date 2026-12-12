@@ -35,6 +35,7 @@ Consider these rules if they affect your changes.
 - [ ] Every `background: var(--fimby-surface-card)` also has `box-shadow: var(--fimby-shadow-card)` (unless nested)
 - [ ] Sticky footers use `box-shadow` + `border-radius` — not flat strips
 - [ ] Solid-colour backgrounds use `background-color:` not `background:` shorthand (Safari)
+- [ ] Native text-like inputs, textareas and selects set both `background-color` and `color` from theme tokens, with a `::placeholder` of `--fimby-text-primary` + `opacity: 1` (otherwise they follow the device scheme, not the FIMBY theme)
 - [ ] `backdrop-filter` paired with `-webkit-backdrop-filter`
 - [ ] New colour tokens have `@property` registration in `fimby-tokens.css`
 - [ ] Zero hardcoded colours — all `var(--fimby-*)`

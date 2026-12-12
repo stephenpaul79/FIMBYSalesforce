@@ -91,6 +91,16 @@ Tokens swap in `fimby-tokens.css` via `:root` (light), `@media (prefers-color-sc
 :host-context(:root:not([data-theme="light"])) .my-element { /* override */ }
 ```
 
+**Native field colours.** The site head sets `color-scheme: light dark`, so a native field with no authored colours takes the *device's* scheme, not the FIMBY theme (e.g. a dark UA textarea on a Light page). `fimby-tokens.css` pins `color-scheme` for manual Light/Dark, but every native text-like `<input>` (text, search, email, tel, url, number, date/time), `<textarea>` and `<select>` must still set **both** a theme-aware fill and text colour:
+```css
+.my-field {
+    background-color: var(--fimby-surface-input); /* or an existing intentional fill, e.g. --fimby-surface-card */
+    color: var(--fimby-text-primary);
+}
+.my-field::placeholder { color: var(--fimby-text-primary); opacity: 1; }
+```
+Use `background-color:` (never the `background:` shorthand — Safari drops it, which re-exposes the UA fill). Placeholder uses `--fimby-text-primary`: `--fimby-text-secondary` / `--fimby-text-placeholder` fail 4.5:1 on Linen/Cream. Fields styled with `--dxp-s-form-element-*` hooks use the DXP pair (`--dxp-s-form-element-color-background` / `--dxp-s-form-element-text-color`). A deliberately `transparent` field is fine only if its parent surface is themed and contrast is verified. Checkbox, radio, range and file inputs are out of scope.
+
 ## Mobile-first responsive
 Base ≤480px, then `min-width` breakpoints: 480 (large phones), 768 (tablet/small desktop — two-column), 1024 (desktop — multi-column, max-width).
 ```css

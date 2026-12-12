@@ -216,6 +216,27 @@ Tokens swap via three layers in `fimby-tokens.css`:
 :host-context(:root:not([data-theme="light"])) .my-element { /* dark-only override */ }
 ```
 
+### Native field colours (inputs, textareas, selects)
+
+The site head markup sets `:root { color-scheme: light dark; }`, so a native field with no authored colours takes the **device's** scheme, not the FIMBY theme — e.g. a dark UA textarea on a Light page, or white UA text on a light fill. `fimby-tokens.css` pins `color-scheme` for manual Light (`only light`) and Dark (`dark`); Auto still follows the device. That is the safety net — every native text-like `<input>` (text, search, email, tel, url, number, date/time), `<textarea>` and `<select>` must still set **both** a theme-aware fill and text colour:
+
+```css
+.my-field {
+    background-color: var(--fimby-surface-input); /* or an existing intentional fill, e.g. --fimby-surface-card */
+    color: var(--fimby-text-primary);
+}
+.my-field::placeholder {
+    color: var(--fimby-text-primary);
+    opacity: 1;
+}
+```
+
+- Use `background-color:`, never the `background:` shorthand — Safari can drop the shorthand, which re-exposes the UA fill.
+- Placeholder uses `--fimby-text-primary`. `--fimby-text-secondary` (4.05:1 on Linen) and `--fimby-text-placeholder` (2.27:1) fail WCAG AA.
+- Fields styled with `--dxp-s-form-element-*` hooks use the DXP pair: `background-color: var(--dxp-s-form-element-color-background, var(--dxp-g-root)); color: var(--dxp-s-form-element-text-color, var(--dxp-g-root-contrast));`
+- A deliberately `transparent` field is fine only when its parent surface is themed and contrast is verified.
+- Out of scope: checkbox, radio, range, file inputs.
+
 ## Mobile-First Responsive Design
 
 Base styles for small screens (≤ 480 px), then `min-width` breakpoints:

@@ -32,6 +32,13 @@
 .share-search-input {
     width: 100%;
     font-size: var(--fimby-input-font-size, 16px);
+    background-color: var(--fimby-surface-input);
+    color: var(--fimby-text-primary);
+}
+
+.share-search-input::placeholder {
+    color: var(--fimby-text-primary);
+    opacity: 1;
 }
 
 .share-results-list {

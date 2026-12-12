@@ -360,7 +360,13 @@ button.list-row {
     border-radius: var(--fimby-radius-md);
     font-size: var(--fimby-input-font-size, 16px);
     background-color: var(--fimby-surface-card);
+    color: var(--fimby-text-primary);
     outline: none;
+}
+
+.contacts-search-input::placeholder {
+    color: var(--fimby-text-primary);
+    opacity: 1;
 }
 
 .contacts-search-input:focus {

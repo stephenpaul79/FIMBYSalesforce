@@ -788,6 +788,12 @@ button.item-image-container {
     /* stylelint-disable-next-line plugin/no-unsupported-browser-features -- resize improves UX on desktop */
     resize: vertical;
     margin-bottom: 12px;
+    background-color: var(--fimby-surface-input);
+    color: var(--fimby-text-primary);
+}
+.remove-reason-input::placeholder {
+    color: var(--fimby-text-primary);
+    opacity: 1;
 }
 .remove-reason-input:focus {
     outline: 2px solid var(--fimby-focus-ring);

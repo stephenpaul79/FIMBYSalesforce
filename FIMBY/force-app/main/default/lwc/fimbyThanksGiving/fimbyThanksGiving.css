@@ -82,6 +82,13 @@
     /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
     resize: vertical;
     min-height: 80px;
+    background-color: var(--fimby-surface-input);
+    color: var(--fimby-text-primary);
+}
+
+.message-input::placeholder {
+    color: var(--fimby-text-primary);
+    opacity: 1;
 }
 
 .send-thanks-button {

@@ -195,6 +195,13 @@
     min-height: 80px;
     font-family: inherit;
     transition: border-color 0.2s ease;
+    background-color: var(--fimby-surface-input);
+    color: var(--fimby-text-primary);
+}
+
+.additional-info::placeholder {
+    color: var(--fimby-text-primary);
+    opacity: 1;
 }
 
 .additional-info:focus-visible {

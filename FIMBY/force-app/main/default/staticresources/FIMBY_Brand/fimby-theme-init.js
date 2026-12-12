@@ -39,7 +39,7 @@
           theme: normalized
         }));
       }
-    } catch (e) { /* native bridge unavailable */ }
+    } catch { /* native bridge unavailable */ }
   }
 
   function applyPref(pref) {
@@ -54,7 +54,7 @@
   }
 
   function persistPref(pref) {
-    try { localStorage.setItem(PREF_KEY, pref); } catch (e) { /* */ }
+    try { localStorage.setItem(PREF_KEY, pref); } catch { /* */ }
     writeCookie(PREF_KEY, pref);
   }
 
@@ -66,7 +66,7 @@
       persistPref(normalized);
       applyPref(normalized);
     };
-  } catch (e) { /* bridge unavailable */ }
+  } catch { /* bridge unavailable */ }
 
   /* Initial apply from stored preference (prevents flash of wrong theme).
      LWS prefixes cookie/localStorage keys with 'LSKey-c$', so check both. */
@@ -94,5 +94,5 @@
         }
       }
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  } catch (e) { /* MutationObserver unavailable */ }
+  } catch { /* MutationObserver unavailable */ }
 })();

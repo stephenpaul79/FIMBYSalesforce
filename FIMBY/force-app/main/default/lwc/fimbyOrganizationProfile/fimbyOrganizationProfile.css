@@ -125,10 +125,17 @@
 .edit-fields .field-textarea {
     width: 100%;
     padding: 8px 12px;
-    border: 1px solid var(--fimby-border);
+    border: 1px solid var(--fimby-border-default);
     border-radius: var(--fimby-radius-sm);
     font-size: var(--fimby-input-font-size, 16px);
     box-sizing: border-box;
+    background-color: var(--fimby-surface-input);
+    color: var(--fimby-text-primary);
+}
+.edit-fields .field-input::placeholder,
+.edit-fields .field-textarea::placeholder {
+    color: var(--fimby-text-primary);
+    opacity: 1;
 }
 .edit-fields .field-textarea {
     min-height: 80px;

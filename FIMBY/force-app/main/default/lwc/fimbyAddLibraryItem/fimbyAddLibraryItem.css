@@ -119,8 +119,15 @@
     font-size: 16px;
     font-family: inherit;
     transition: border-color 0.2s ease;
-    background: var(--fimby-surface-card);
+    background-color: var(--fimby-surface-card);
+    color: var(--fimby-text-primary);
     box-sizing: border-box;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: var(--fimby-text-primary);
+    opacity: 1;
 }
 
 .form-textarea {

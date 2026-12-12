@@ -902,11 +902,20 @@
     border-radius: var(--fimby-radius-md);
     font-size: 16px;
     font-family: inherit;
+    background-color: var(--fimby-surface-input);
+    color: var(--fimby-text-primary);
     /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
     resize: vertical;
     line-height: 1.4;
     /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
     touch-action: manipulation;
+}
+
+.compose-input::placeholder,
+.edit-amount-input::placeholder,
+.share-input::placeholder {
+    color: var(--fimby-text-primary);
+    opacity: 1;
 }
 
 .compose-input:focus {
@@ -1163,6 +1172,8 @@
     border-radius: var(--fimby-radius-md, 8px);
     font-size: 16px;
     font-family: inherit;
+    background-color: var(--fimby-surface-input);
+    color: var(--fimby-text-primary);
 }
 
 .edit-amount-input:focus {
@@ -1206,6 +1217,8 @@
     font-size: var(--fimby-input-font-size, 16px);
     font-family: inherit;
     margin-bottom: 6px;
+    background-color: var(--fimby-surface-input);
+    color: var(--fimby-text-primary);
 }
 
 .share-input:focus {

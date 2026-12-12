@@ -195,7 +195,7 @@
     border-radius: var(--fimby-radius-md);
     font-size: 16px;
     color: var(--fimby-text-primary);
-    background: var(--fimby-surface-input);
+    background-color: var(--fimby-surface-input);
     box-sizing: border-box;
 }
 

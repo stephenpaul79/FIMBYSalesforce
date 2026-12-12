@@ -171,7 +171,7 @@
     font-family: inherit;
     border: 1px solid var(--fimby-border-subtle);
     border-radius: var(--fimby-radius-sm);
-    background: var(--fimby-surface-input, var(--fimby-surface-card));
+    background-color: var(--fimby-surface-input, var(--fimby-surface-card));
     color: var(--fimby-text-primary);
     /* stylelint-disable-next-line plugin/no-unsupported-browser-features -- resize improves UX on desktop */
     resize: vertical;
