@@ -1,6 +1,6 @@
 {
   "type" : "sfdc_cms__view",
-  "title" : "Login",
+  "title" : "Sign in — FIMBY",
   "contentBody" : {
     "component" : {
       "children" : [ {
@@ -44,26 +44,11 @@
               "type" : "component"
             }, {
               "attributes" : {
-                "dxpStyle" : {
-                  "isVisible" : true,
-                  "margin" : {
-                    "bottom" : "",
-                    "left" : "",
-                    "right" : "",
-                    "top" : ""
-                  },
-                  "padding" : {
-                    "bottom" : "",
-                    "left" : "20px",
-                    "right" : "20px",
-                    "top" : ""
-                  }
-                },
                 "imageInfos" : "",
-                "richTextValue" : "<p style=\"text-align: center;\"><a href=\"/sign-up\" rel=\"noopener noreferrer\" target=\"_self\">~ Sign Up ~</a></p>"
+                "richTextValue" : "<div class=\"fimby-signup-wrap\">\n  <a href=\"/sign-up\" class=\"fimby-signup-btn\">Sign Up</a>\n</div>"
               },
-              "definition" : "community_builder:richTextEditor",
-              "id" : "2cc2b017-53f1-4c34-9b11-42af09b26d9b",
+              "definition" : "community_builder:htmlEditor",
+              "id" : "0a4e3563-8732-4bfd-ace8-162c16232e84",
               "type" : "component"
             } ],
             "id" : "0cf0cb1b-3725-4c9a-8c34-8a62d68af5e0",
@@ -83,10 +68,10 @@
       }, {
         "children" : [ {
           "attributes" : {
-            "customHeadTags" : "",
-            "description" : "",
+            "customHeadTags" : "<link rel=\"canonical\" href=\"https://our.fimby.com/login\">",
+            "description" : "Sign in to FIMBY at our.fimby.com. Neighbourhood mutual aid — ask, offer, lend, and gather with the people near you. New here? Visit fimby.com to learn more.",
             "dxpStyle" : { },
-            "pageTitle" : "Login",
+            "pageTitle" : "Sign in — FIMBY",
             "recordId" : "{!recordId}"
           },
           "definition" : "community_builder:seoAssistant",
