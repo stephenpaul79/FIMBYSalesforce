@@ -50,10 +50,11 @@
       .reframe-band h2 { color: var(--fimby-text-primary); font-size: clamp(1.6rem,3.2vw,2.4rem); line-height: 1.1; letter-spacing: -0.025em; max-width: 24ch; margin: 0 auto 10px; }
       .reframe-band p { color: var(--fimby-text-secondary); font-size: 1.02rem; line-height: 1.6; max-width: 56ch; margin: 0 auto; }
 
-      /* Stakes — "the feed is not the point": digital prompt → meaning → real life.
+      /* Stakes — "the feed is only the beginning": digital prompt → meaning → real life.
          Contained, warm, editorial. No full-bleed background, no dark overlay. */
       .stakes { padding: 56px 0; background: var(--fimby-surface-card); border-top: 1px solid var(--fimby-divider-default); border-bottom: 1px solid var(--fimby-divider-default); }
-      .stakes-shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; display: grid; gap: 28px; align-items: center; }
+      /* Same measure as .container — this band used to be a one-off 1120px/40px. */
+      .stakes-shell { width: min(var(--page-max), calc(100% - 28px)); margin: 0 auto; display: grid; gap: 28px; align-items: center; }
       @media (min-width: 880px) {
         .stakes-shell { grid-template-columns: 24fr 42fr 34fr; gap: 48px; }
       }
@@ -111,8 +112,12 @@
       .problem-band .container-inset { width: min(860px, calc(100% - 32px)); }
       .problem-band h2 { max-width: none; }
       #stay-local .section-copy { max-width: 600px; }
+      /* Ground rules inside the dark card: same type as .message-strip p, separated by space not bullets */
+      .message-strip .ground-rules { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+      .message-strip .ground-rules li { color: var(--fimby-surface-card); opacity: 0.92; font-size: 0.92rem; line-height: 1.55; }
+      .message-strip .ground-rules strong { font-weight: 700; }
       @media (min-width: 589px) {
-        #stay-local .split-section { grid-template-columns: minmax(0,0.8fr) minmax(0,1.2fr); }
+        #stay-local .split-section { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
       }
       /* Rooted intro paragraph runs the full section width (matches chips + callout below) */
       #rooted .section-copy p { max-width: none; }
@@ -126,6 +131,7 @@
         #rooted .value-chips { align-items: center; }
       }
       #what-you-can-do .capability-lead { max-width: none; }
+      @media (max-width: 760px) { br.br-desktop { display: none; } }
       #support-people .trust-prose p { max-width: none; }
 
       /* ── Two-tone band rhythm on this page: page (#F0EBE3) ↔ card (#FAF7F2).
@@ -141,14 +147,11 @@
       #support-people .section-kicker { background: var(--fimby-surface-page); }
       #faq-highlights .faq-callout { background-color: var(--fimby-surface-page); }
 
-      /* ── Teal bridge block on a light band (white on #3A7D8C = 4.68:1) ── */
+      /* ── Teal bridge block on a light band. The card itself is .message-strip.dark
+         from custom-css.css — same component as the "Not another marketplace" card,
+         so the two teal cards cannot drift apart. This band only supplies the
+         surrounding light strip. ── */
       .bridge-teal { padding: 32px 0; background: var(--fimby-surface-card); border-top: 1px solid var(--fimby-divider-default); border-bottom: 1px solid var(--fimby-divider-default); }
-      .bridge-teal p {
-        margin: 0; background: var(--fimby-btn-primary-bg); color: #fff;
-        border-radius: 18px; padding: 28px 32px; text-align: center;
-        font-size: 1.25rem; line-height: 1.45; font-weight: 600;
-        box-shadow: var(--fimby-shadow-card); letter-spacing: -0.01em;
-      }
       #rooted .rooted-art { display: block; width: auto; max-width: 100%; height: auto; max-height: 250px; margin: 0 auto; }
 
       /* ── Full-bleed bands on the live site: WP's is-layout-constrained caps <main> at
@@ -167,19 +170,82 @@
         --fimby-earth-teal: #2F6B78;      /* was #448E9E (3.0–3.5:1) → ~4.8–5.6:1 for links */
       }
 
+      /* ── Hero headline ──
+         custom-css.css sets line-height 0.95, which at clamp(...,4.8rem) collides
+         descenders with the next line's caps. 1.04 clears them without loosening
+         the block. .hero-belong is earth-terracotta deepened to 4.5:1 on cream. ── */
+      .hero h1 { line-height: 1.04; }
+      .hero h1 .hero-belong { color: #9A5A33; }
+
+      /* ── "You don't need much" barrier list (#support-people).
+         Rows are <div>, not <p>, so they miss `.trust-prose p` in custom-css.css —
+         the type scale has to be restated here or they inherit the theme base size. ── */
+      #support-people .no-need-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+      #support-people .no-need-list li {
+        display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start;
+        color: var(--fimby-text-primary); font-size: 0.95rem; line-height: 1.6;
+      }
+      #support-people .no-need-list img { width: 36px; height: 36px; object-fit: contain; }
+
       /* ── Mobile polish (≤760px) — travels with inject; desktop untouched ── */
       @media (max-width: 760px) {
         .stakes { padding: 36px 0; }
+        /* Mirror .container's mobile gutter (20px + safe area) — at 24px total
+           this band's cards sat 8px closer to the edge than every other section. */
         .stakes-shell {
           gap: 20px;
-          width: min(1120px, calc(100% - 24px));
+          width: 100%;
+          max-width: var(--page-max);
+          padding-left: max(20px, env(safe-area-inset-left, 0px));
+          padding-right: max(20px, env(safe-area-inset-right, 0px));
+          margin-inline: auto;
         }
         .stakes-post-card { transform: none !important; }
         .stakes-copy h2 { max-width: none; }
         #rooted.trust-section { padding-bottom: 24px; }
         .reframe-band { padding: 22px 0; }
         .reframe-band h2 { max-width: none; }
+
+        /* ── Mobile type floor ──────────────────────────────────────────────
+           Measured on an iPhone 13 mini (375px): 7,194 characters of page copy
+           were rendering below 16px, down to 10.56px on the stakes badges.
+           Three tiers: 16px for anything read in sentences, 14px for genuinely
+           secondary text, 12px for labels. Text inside .preview-shell is exempt
+           — that's a picture of the app, not copy to read.
+           Homepage only for now; the other pages share these classes, so this
+           moves to custom-css.css once it's proven here. ── */
+
+        /* Tier 1 — reading copy → 16px */
+        .message-strip p,
+        .message-strip .ground-rules li,
+        .section-copy p,
+        .trust-prose p,
+        .capability-strip .capability-lead,
+        .capability-card p,
+        .faq-callout p,
+        .final-box p,
+        .dual-cta-col > p,
+        .dual-cta-col--secondary li,
+        #support-people .no-need-list li,
+        .bridge-step,
+        .btn { font-size: 1rem; }
+
+        /* Headings have to clear the new body size */
+        .faq-callout h3 { font-size: 1.1rem; }
+        .stakes-post-title { font-size: 1rem; }
+
+        /* Tier 2 — secondary → 14px floor. The example post cards stay a step
+           below body copy so they still read as compact cards. */
+        .stakes-post-body { font-size: 0.94rem; }
+        .faq-callout a { font-size: 0.9rem; }
+
+        /* Tier 3 — labels → 12px floor */
+        .stakes-post-badge { font-size: 0.75rem; }
       }
+
+      .hero-signin { margin-top: 14px; font-size: 0.95rem; color: var(--fimby-text-secondary); }
+      .hero-signin a { color: var(--fimby-earth-teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 760px) { .hero-signin { text-align: center; } }
     </style>
 
     <!-- ═══ 1. HERO ═══ -->
@@ -187,16 +253,15 @@
       <div class="container hero-grid">
         <div>
           <div class="eyebrow">
-            <span class="eyebrow-dot"></span>For the people who actually live near you
+            <span class="eyebrow-dot"></span>Now live in Strathcona, Chinatown and the Downtown Eastside
           </div>
-          <h1>Turn the place you live into a place you belong.</h1>
-          <p class="lead"><strong>Family In My Backyard</strong> (FIMBY) is a shared space for the people in your neighbourhood: to ask for help, offer what you have, and stay connected in small everyday ways. Not a city-wide feed. Just the people around you.</p>
-          <p class="hero-note">Live now in Vancouver's Downtown Eastside and Strathcona (postal code V6A). Elsewhere? Sign up with your postal code and we'll let you know when FIMBY arrives.</p>
+          <h1>Turn the place you live into a place <span class="hero-belong">you belong.</span></h1>
+          <p class="lead"><strong>Family In My Backyard</strong> (FIMBY) is a shared space for the people in your neighbourhood to ask for help, offer what they have, and get to know each other in small everyday ways.</p>
           <div class="button-row">
             <a href="https://our.fimby.com/sign-up" class="btn btn-primary">Check your neighbourhood</a>
             <a href="/how-it-works/" class="btn btn-secondary">See how it works</a>
           </div>
-          <a href="/contact-us/" class="hero-tertiary-link">Not in Vancouver's V6A?<br class="br-mobile"> Bring FIMBY to your neighbourhood →</a>
+          <p class="hero-signin">Already a member? <a href="https://our.fimby.com/login">Sign in</a></p>
         </div>
 
         <div class="device-frame">
@@ -401,15 +466,14 @@
             </div>
           </div>
         </div>
-        <p class="preview-caption">Example posts:<br class="br-mobile"> what a week on FIMBY can look like.</p>
+        <p class="preview-caption">What a week on FIMBY can look like.</p>
       </div>
     </section>
 
     <!-- ═══ 2. THE ACHE (problem band, moved up) ═══ -->
     <div class="problem-band">
       <div class="container-inset">
-        <h2>We're more connected than ever.</h2>
-        <h2>So why do so many of us still feel alone?</h2>
+        <h2>You can wave at the same person for ten years<br>and never learn their name.</h2>
       </div>
     </div>
 
@@ -417,17 +481,21 @@
     <section id="stay-local">
       <div class="container split-section">
 
+        <div class="section-copy">
+          <h2>Designed to stay local</h2>
+          <p>FIMBY keeps things close to home. You'll see the same neighbours, not thousands of strangers, so names become familiar and small connections build real relationships.</p>
+          <p>And because FIMBY is built around lending, not just giving or selling, nobody needs a garage full of tools. Every loan means a second knock on the same door. A block that shares needs to buy a little less.</p>
+        </div>
+
         <div class="message-strip dark">
           <div>
             <h3>Not another marketplace.<br>Not another feed.</h3>
-            <p>The big platforms are built to keep you scrolling, not to help you know the people next door. Here, neighbours share what they already have: a borrowed tool, a shared Costco run, a spare hour. A block leans on itself a little more, and needs to buy a little less.</p>
+            <ul class="ground-rules">
+              <li><strong>Welcomed, not watched.</strong> Neighbours here get to know each other, not keep tabs on each other. Security-camera and "suspicious person" posts don't belong.</li>
+              <li><strong>Neighbours, not customers.</strong> Every post comes from someone who lives nearby: no sponsored posts, contractors fishing for leads, or resellers.</li>
+              <li><strong>Made to put down.</strong> See what's happening nearby in a couple of minutes, then step outside. No outrage algorithm, no endless scroll.</li>
+            </ul>
           </div>
-        </div>
-
-        <div class="section-copy">
-          <h2>Designed to stay local</h2>
-          <p>FIMBY keeps things close to home. You'll see the same neighbours, not thousands of strangers, so names become familiar and small acts of care build real relationships.</p>
-          <p>And unlike apps built to buy, sell, or give away, FIMBY is built to foster relationships. You loan a neighbour your drill, it comes back, and so does the conversation: a face you'll see again, not a stranger across town.</p>
         </div>
 
       </div>
@@ -445,22 +513,22 @@
     <section class="capability-strip" id="what-you-can-do">
       <div class="container">
         <h2>Here's what that looks like</h2>
-        <p class="capability-lead">Small, everyday ways to ask, offer, and stay connected with people close enough to actually show up.</p>
+        <p class="capability-lead">New on the block, home from the hospital, stretched thin with little ones, or just have a spare Saturday?<br class="br-desktop"> Small, everyday ways to ask, offer, and stay connected with people close enough to actually show up.</p>
         <div class="capability-grid">
           <a href="/how-it-works/#step-ask-offer" class="capability-card">
             <img src="https://fimby.com/wp-content/uploads/2026/03/needsm.png" alt="" class="capability-card-icon" />
             <h3>Ask &amp; Offer</h3>
-            <p>Need a hand moving a couch? Got extra tomato starts? Ask, or offer. Both are normal here.</p>
+            <p>Need a hand moving a couch? Got extra tomato starts? Splitting a Costco run? Ask, or offer. Both are normal here.</p>
           </a>
           <a href="/how-it-works/#step-library" class="capability-card">
             <img src="https://fimby.com/wp-content/uploads/2026/03/ToolboxActive.png" alt="" class="capability-card-icon" />
             <h3>Lend &amp; Borrow</h3>
-            <p>Tools, kitchen gear, books, from people on your block.</p>
+            <p>Tools, camping gear, kitchen gear, and books from people on your block. If a return runs late, FIMBY sends the reminders, so you don't have to chase a neighbour.</p>
           </a>
           <a href="/how-it-works/#step-library" class="capability-card">
-            <img src="https://fimby.com/wp-content/uploads/2026/06/lightbulb.png" alt="" class="capability-card-icon" />
-            <h3>Help Nearby</h3>
-            <p>Borrow a skill like you'd borrow a drill: a neighbour who fixes bikes, tutors, translates, or lends a hand.</p>
+            <img src="https://fimby.com/wp-content/uploads/2026/06/Skills.png" alt="" class="capability-card-icon" />
+            <h3>Borrow a Skill</h3>
+            <p>The Library holds skills too: neighbours who give rides, help with a phone or a form, babysit, fix bikes, tutor, or translate.</p>
           </a>
           <a href="/how-it-works/#step-events" class="capability-card">
             <img src="https://fimby.com/wp-content/uploads/2026/03/plannersm.png" alt="" class="capability-card-icon" />
@@ -470,22 +538,27 @@
           <a href="/how-it-works/#step-shared-life" class="capability-card">
             <img src="https://fimby.com/wp-content/uploads/2026/03/StoriesActive.png" alt="" class="capability-card-icon" />
             <h3>Shared Life</h3>
-            <p>Thank-yous, everyday moments, grace, heavy hearts, and good news. Share as much or as little as you like.</p>
+            <p>Thank-yous, neighbourhood moments, hopes, heavy hearts, introductions, and good news.</p>
           </a>
           <a href="/how-it-works/#step-orgs" class="capability-card">
             <img src="https://fimby.com/wp-content/uploads/2026/03/people.png" alt="" class="capability-card-icon" />
             <h3>Local orgs</h3>
-            <p>Churches, centres, and community groups post meals, rides, and check-ins: steady tables neighbours can count on, right in the feed.</p>
+            <p>Community centres, local groups, and churches post events and program schedules: a steady presence neighbours can count on, right in the feed.</p>
           </a>
         </div>
-        <p class="capability-tagline">Receiving help isn't failure. It's where trust starts.</p>
+        <p class="capability-tagline">Receiving help isn't failure.<br class="br-mobile"> It's where trust starts.</p>
       </div>
     </section>
 
     <!-- ═══ bridge → into the why (teal block) ═══ -->
     <div class="bridge-teal">
       <div class="container-inset">
-        <p>Every ask, offer, and shared meal is reaching for the same thing.<br>Neighbours who are rooted in each other's lives.</p>
+        <div class="message-strip dark">
+          <div>
+            <h3>Nobody stopped caring.<br>The world just made caring the hard thing.</h3>
+            <p>Bumping into your neighbours used to happen whether you meant it to or not. Kids played on the block after school. Many of us rented videos on Friday, so you ran into people. Ten minutes in the bank line meant standing near people who lived on your street. Those occasions went one at a time, each for a decent reason, and nothing took their place. So knowing the people around you became something you have to do on purpose, and on purpose loses to a long day, every time. We're not asking anyone to try harder. We're making it easy to cross paths again.</p>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -499,7 +572,7 @@
           <div>
             <div class="section-copy trust-prose">
               <h2>Rooted in real relationship</h2>
-              <p>FIMBY is a small, practical attempt to widen the circle of family, grounded in real life and real place. Not a performance platform. Just a simple structure that gives ordinary care somewhere to grow.</p>
+              <p>A trellis doesn't make the vine grow. It just gives it something to hold onto. FIMBY works the same way: it won't manufacture community, but it makes the small things easier: knowing who's nearby, asking without the awkwardness, lending without losing track of it. The care that's already there gets somewhere to climb.</p>
             </div>
             <div class="value-chips">
               <span class="value-chip">Belonging over performance</span>
@@ -543,11 +616,11 @@
         <!-- MIDDLE: stakes copy + scroll CTA -->
         <div class="stakes-copy">
           <div class="section-kicker"><span class="eyebrow-dot"></span>More than an app</div>
-          <h2>The feed is not the point.</h2>
+          <h2>The feed is only the beginning.</h2>
           <p>FIMBY isn't really about software. It's about refusing something we've quietly accepted: that people can live a few doors apart for years and still remain strangers.</p>
           <p>A borrowed pot becomes a conversation. A shared meal becomes a check-in. A thank-you becomes a story the neighbourhood remembers. The one who lent the ladder in June is the one asking for a ride in November. Nobody stays the helper. Nobody stays the helped.</p>
           <p>There's an old name for this: mutual aid. Not charity flowing one direction, just neighbours trading places, season after season.</p>
-          <p>We know this works, because it already has. Not a bigger network, but a neighbourhood that feels a little more like family.</p>
+          <p>It's also how a block gets ready for hard days: when the heat wave or the power outage comes, it helps to already know who's next door. What we're after isn't a bigger network, but a neighbourhood that feels a little more like family.</p>
           <a href="#join" class="stakes-jump">Check your neighbourhood →</a>
         </div>
 
@@ -568,11 +641,10 @@
           </div>
           <div class="section-copy trust-prose credibility-text">
             <div class="section-kicker"><span class="eyebrow-dot"></span>Not a thought experiment</div>
-            <h2>Twenty years of an ancient practice</h2>
-            <p>Neighbouring is not our invention. People have been doing it for as long as there have been neighbours: on this land for thousands of years, and on these blocks long before us. FIMBY is just our attempt to keep an old practice alive in a new time.</p>
-            <p>Our part of the story is twenty-plus years in Vancouver's Downtown Eastside, on blocks that carry more than their share: block parties, shared meals, borrowed ladders, and showing up when someone was carrying too much. For us that practice is rooted in Christian tradition, and it stays open to everyone. The app is newer than that. What stayed the same is the radius: a block, a building, a few streets, where you see the same faces again and small acts of care can turn into real trust.</p>
-            <p class="quiet-note">It's not a crisis line, or a substitute for shelters, detox, or health care. It's the everyday kind of neighbouring that sits alongside those supports, never in their place.</p>
-            <p>This isn't theory. During our initial pilot, one neighbour asked for book recommendations and ended up inside another's home for the first time, after living a block apart for nine years.</p>
+            <h2>This started long before the app</h2>
+            <p>Stephen Rathjen, the person behind FIMBY, has spent nearly twenty years in Vancouver's Downtown Eastside, on streets where hard days and good ones sit side by side. For him and his church community, Strathcona Vineyard, life has looked like block parties, shared meals, funerals, borrowed ladders, and just showing up for each other when someone is going through the wringer (Stephen included). These practices grow out of a Christian faith, but the door has always been open to anyone: just people together in this place, learning how to love and be loved.</p>
+            <p>The app came out of a hope that more neighbours, on more blocks, could find that kind of belonging right where they are. It makes the first hello easier by giving people a practical reason to knock: a tool to borrow, a couch to move, a home for some extra zucchini. What has stayed the same is the radius: a block, a building, a few streets, where you see the same faces again and small favours can turn into real trust.</p>
+            <p>During FIMBY's first pilot, Stephen asked for book recommendations and ended up invited into a neighbour's home to browse his shelves. After nine years of living a block apart, it was the first time he'd been invited over.</p>
           </div>
         </div>
       </div>
@@ -584,9 +656,25 @@
         <div class="section-copy trust-prose">
           <div class="section-kicker"><span class="eyebrow-dot"></span>Made for real life</div>
           <h2>No one gets left out</h2>
-          <p>You don't have to be online to belong here. Someone you trust, a neighbour, a family member, or a church volunteer, can take part on your behalf: posting, responding, and messaging as you. Built for elders, people with low tech confidence, or anyone who'd rather have someone close help them join in.</p>
+          <p>You don't have to be online to belong here. Someone you trust, a neighbour, a family member, or a church volunteer, can take part on your behalf: posting, responding, and messaging as you. Built for elders, people with low tech confidence, or anyone who'd rather have someone close help them join in. The person being helped agrees to it themselves, by signing a short paper form if they aren't online.</p>
           <p>Parents can do the same for a kid in their household: a parent-managed family profile, so a child can be known by name in the neighbourhood while a parent is always the one at the keyboard.</p>
-          <p>And you decide how neighbours can show up for you. Help is welcomed, never assumed.</p>
+          <p>And you decide how neighbours can show up for you: what tends to help when life gets heavy, how to reach out first, and what feels like too much, like unannounced drop-ins. It's all optional, and you can change it any time.</p>
+          <p>You also don't need much to take part:</p>
+          <ul class="no-need-list">
+            <li>
+              <img src="https://fimby.com/wp-content/uploads/2026/08/computer.png" alt="" loading="lazy" decoding="async" />
+              <div><strong>No phone or home internet?</strong> FIMBY works in any browser, including the computer at your local library.</div>
+            </li>
+            <li>
+              <img src="https://fimby.com/wp-content/uploads/2026/08/map.png" alt="" loading="lazy" decoding="async" />
+              <div><strong>No fixed address?</strong> You don't need a mailbox. Any postal or ZIP code inside your neighbourhood works: a shelter, a community centre, a friend's place, or another local spot you're connected to.</div>
+            </li>
+            <li>
+              <img src="https://fimby.com/wp-content/uploads/2026/08/languages.png" alt="" loading="lazy" decoding="async" />
+              <div><strong>English not your first language?</strong> <a href="https://our.fimby.com/login">Sign in through a web browser</a> rather than the phone app, and its built-in translation can show FIMBY in your language. It isn't perfect, but it helps, and your profile can list the languages you speak.</div>
+            </li>
+          </ul>
+          <p class="quiet-note"><a href="/faq/#languages">More in the FAQ →</a></p>
         </div>
       </div>
     </section>
@@ -613,24 +701,22 @@
               <div class="bridge-steps">
                 <div class="bridge-step">
                   <span class="step-number">1</span>
-                  <span class="step-text">Complete the sign up form<br class="br-mobile"> with your postal code</span>
+                  <span class="step-text">Complete the sign up form<br class="br-mobile"> with your postal or ZIP code</span>
                 </div>
                 <div class="bridge-step">
                   <span class="step-number">2</span>
-                  <span class="step-text">Moderator activates your account</span>
+                  <span class="step-text">A local volunteer moderator<br class="br-mobile"> activates your account, usually within a day or two</span>
                 </div>
                 <div class="bridge-step">
                   <span class="step-number">3</span>
-                  <span class="step-text">Start seeing what's<br class="br-mobile"> happening nearby</span>
+                  <span class="step-text">Post a short hello,<br class="br-mobile"> or just look around first</span>
                 </div>
               </div>
               <div class="dual-cta-foot">
                 <div class="button-row">
                   <a href="https://our.fimby.com/sign-up" class="btn btn-primary">Check your neighbourhood</a>
                 </div>
-                <p class="quiet-note">FIMBY not in your neighbourhood yet? Sign up anyway. We'll add you to the waitlist and let you know when FIMBY launches near you.</p>
-                <p class="faith-block">Part of a community group or organization? You can join too. Just tick the box when you sign up.</p>
-                <p class="quiet-note">For adults 19+. Families welcome: parents add a family profile from their own login. <a href="/faq/">More in the FAQ</a>.</p>
+                <p class="quiet-note">Not live near you yet? Sign up anyway and we'll let you know when FIMBY arrives. Groups and nonprofits can join too. Adults 19+.</p>
               </div>
             </div>
             <div class="dual-cta-col dual-cta-col--secondary">
@@ -638,9 +724,12 @@
               <p>FIMBY grows one neighbourhood at a time. If you're a neighbour, organizer, church, or community group who'd help launch a hub, we'd love to hear from you.</p>
               <ul>
                 <li>Gather 10–20 neighbours you can actually recognize</li>
-                <li>Host a low-key intro: coffee, porch, or community room</li>
-                <li>Optional moderator role with support from the FIMBY team</li>
+                <li>Define your area: a block, a building, or a few streets</li>
+                <li>Select someone to be the neighbourhood moderator</li>
+                <li>Have a plan to cover basic monthly hosting costs</li>
+                <li>Host an intro: coffee shop, living room, or community centre</li>
               </ul>
+              <p class="quiet-note">Hubs are new, so we'll work out the details with you.</p>
               <div class="dual-cta-foot">
                 <div class="button-row">
                   <a href="/contact-us/" class="btn btn-secondary">Bring FIMBY here</a>
@@ -666,12 +755,12 @@
           </div>
           <div class="faq-callout">
             <h3>Who can see my information?</h3>
-            <p>Only your neighbourhood, never the whole city. Your contact details are never shared automatically; you choose what to share, with whom, and can take it back anytime.</p>
+            <p>Only your neighbourhood, never the whole city. Your contact details are never shared automatically; you choose what to share, with whom, and can stop sharing anytime. Your core account and community data is stored in Canada.</p>
             <a href="/faq/#privacy">Read the full answer →</a>
           </div>
           <div class="faq-callout">
             <h3>Do I need to be Christian?</h3>
-            <p>No. FIMBY is open to all neighbours. Christian roots, inclusive welcome.</p>
+            <p>No. FIMBY is open to all neighbours. Christian roots, inclusive welcome, and no one is ever pressured to pray, attend church, or donate.</p>
             <a href="/faq/#christian">Read the full answer →</a>
           </div>
           <div class="faq-callout">
@@ -681,7 +770,7 @@
           </div>
           <div class="faq-callout">
             <h3>Isn't lending my stuff risky?</h3>
-            <p>A little. Trusting people always is. But it isn't blind. Before anyone can borrow, a neighbour who knows them vouches: "I know this person, they're a good egg." So you're not gambling on a stranger, you're trusting a neighbour's judgement and passing that same chance along. You risk trusting them, they trust you back. That's how neighbours slowly become something more like family.</p>
+            <p>A little. Trusting people always is. But it isn't blind: before anyone can borrow an item, a neighbour who already knows them vouches for them. New and don't know anyone yet? Your local moderator can introduce you or vouch for you. It's the one thing on FIMBY that waits: everything else is open from day one.</p>
             <a href="/faq/#vouching">Read the full answer →</a>
           </div>
           <div class="faq-callout">
