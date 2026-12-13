@@ -44,7 +44,7 @@
       }, {
         "children" : [ {
           "attributes" : {
-            "customHeadTags" : "",
+            "customHeadTags" : "<meta name=\"robots\" content=\"noindex\">",
             "description" : "",
             "dxpStyle" : { },
             "pageTitle" : "Account Paused",

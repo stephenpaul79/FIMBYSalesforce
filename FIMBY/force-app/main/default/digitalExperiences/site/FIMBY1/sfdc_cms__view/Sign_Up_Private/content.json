@@ -1,0 +1,79 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Sign Up (Private)",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"60b26304-a148-426c-a1df-a5a17a77fcfe\",\"columns\":[{\"UUID\":\"69d7c5be-0393-4e9d-ab53-34b267718136\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"2\",\"seedComponents\":[]},{\"UUID\":\"4703a832-e1d4-471b-91b2-0eea6e06af60\",\"columnName\":\"Column 2\",\"columnKey\":\"f997a\",\"columnWidth\":\"8\",\"seedComponents\":[]},{\"UUID\":\"bd006b6e-2385-4334-9487-b7b702afc1cb\",\"columnName\":\"Column 3\",\"columnKey\":\"31473\",\"columnWidth\":\"2\",\"seedComponents\":[]}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "id" : "69d7c5be-0393-4e9d-ab53-34b267718136",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          }, {
+            "children" : [ {
+              "attributes" : {
+                "flowName" : "{\"flowName\":\"FIMBY_Sign_Up_Private\",\"flowLabel\":\"FIMBY Sign Up (Private)\"}"
+              },
+              "definition" : "dxp_flow:flow",
+              "id" : "28928a0d-6778-43f5-92be-f7b082a17ddf",
+              "type" : "component"
+            } ],
+            "id" : "4703a832-e1d4-471b-91b2-0eea6e06af60",
+            "name" : "f997a",
+            "title" : "Column 2",
+            "type" : "region"
+          }, {
+            "id" : "bd006b6e-2385-4334-9487-b7b702afc1cb",
+            "name" : "31473",
+            "title" : "Column 3",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "60b26304-a148-426c-a1df-a5a17a77fcfe",
+          "type" : "component"
+        } ],
+        "id" : "901b699e-f2a6-4070-aaf4-6518694c0c28",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "<meta name=\"robots\" content=\"noindex\">",
+            "description" : "",
+            "pageTitle" : "Sign Up (Private)",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "f110dfa6-336f-4ec6-8a1b-7dc16dce5a28",
+          "type" : "component"
+        } ],
+        "id" : "858de99d-5da4-45c1-8a21-172d85cb6126",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "311e43d1-5a7e-41a9-8ffa-f31cae0ea27e",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "6RRWToFKWMHjvS6Ze1xvexkT1yZNOd",
+    "viewType" : "custom-sign-up-private"
+  },
+  "urlName" : "sign-up-private"
+}
