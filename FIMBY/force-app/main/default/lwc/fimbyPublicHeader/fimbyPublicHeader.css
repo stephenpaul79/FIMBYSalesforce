@@ -58,7 +58,11 @@ a.nav-link:hover {
 a.btn-donate,
 a.btn-donate:link,
 a.btn-donate:visited,
-a.btn-donate:active {
+a.btn-donate:active,
+a.btn-signin,
+a.btn-signin:link,
+a.btn-signin:visited,
+a.btn-signin:active {
     min-height: 40px;
     padding: 8px 14px;
     border-radius: var(--fimby-btn-radius, 12px);
@@ -76,7 +80,8 @@ a.btn-donate:active {
     transition: background-color 0.15s ease;
 }
 
-a.btn-donate:hover {
+a.btn-donate:hover,
+a.btn-signin:hover {
     background-color: var(--fimby-hover-bg, #EBE6DD);
     color: #448E9E;
     text-decoration: none;
@@ -184,7 +189,53 @@ a.mobile-join:hover {
     text-decoration: none;
 }
 
-@media (max-width: 760px) {
+a.header-signin,
+a.header-signin:link,
+a.header-signin:visited,
+a.header-signin:active {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    margin-left: auto;
+    border: 1px solid var(--fimby-brand-teal, #3A7D8C);
+    border-radius: var(--fimby-btn-radius, 12px);
+    background-color: var(--fimby-surface-card, #FAF7F2);
+    color: var(--fimby-brand-teal, #3A7D8C);
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: var(--fimby-btn-shadow, 0 2px 4px rgba(0,0,0,0.15));
+}
+
+a.header-signin:hover {
+    background-color: var(--fimby-hover-bg, #EBE6DD);
+    text-decoration: none;
+}
+
+a.nav-link:focus-visible,
+a.btn-donate:focus-visible,
+a.btn-signin:focus-visible,
+a.btn-join:focus-visible,
+a.header-signin:focus-visible,
+a.mobile-link:focus-visible {
+    outline: 2px solid var(--fimby-focus-ring, #3A7D8C);
+    outline-offset: 2px;
+}
+
+a.nav-link {
+    white-space: nowrap;
+}
+
+@media (min-width: 1025px) and (max-width: 1200px) {
+    .nav {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 1024px) {
     .nav {
         display: none;
     }
@@ -193,6 +244,15 @@ a.mobile-join:hover {
         display: flex;
     }
 
+    a.header-signin,
+    a.header-signin:link,
+    a.header-signin:visited,
+    a.header-signin:active {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 760px) {
     .header-inner {
         padding: 10px;
     }
