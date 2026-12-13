@@ -96,3 +96,24 @@
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   } catch { /* MutationObserver unavailable */ }
 })();
+
+/* The site also answers on the Salesforce-provided *.my.site.com host (the
+   mobile app signs in there, so it can't be redirected). Keep search engines
+   on our.fimby.com: noindex that host and point its canonical at the same
+   path. The canonical must match Builder-set canonicals exactly (no query
+   string) or Google ignores both. */
+(function () {
+  try {
+    if (!/\.my\.site\.com$/i.test(location.hostname)) return;
+    var robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex';
+    document.head.appendChild(robots);
+    if (!document.head.querySelector('link[rel="canonical"]')) {
+      var canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      canonical.href = 'https://our.fimby.com' + location.pathname;
+      document.head.appendChild(canonical);
+    }
+  } catch { /* head unavailable */ }
+})();
