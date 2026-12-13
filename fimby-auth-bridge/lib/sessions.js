@@ -124,7 +124,10 @@ export async function listUserKeys(userId) {
 export const FIMBY_APP_JWT_AUDIENCE =
   process.env.FIMBY_APP_JWT_AUDIENCE || "com.fimby.app";
 
-export function mintAccessToken({ sub, username }) {
+// sid = the refresh family's createdAt. It ties an access token to one device
+// session so logout can neutralize that session without touching the user's
+// other devices.
+export function mintAccessToken({ sub, username, sid }) {
   if (!process.env.APP_JWT_SIGNING_SECRET) {
     throw new Error("Missing APP_JWT_SIGNING_SECRET");
   }
@@ -139,6 +142,7 @@ export function mintAccessToken({ sub, username }) {
       sub,
       username,
       typ: "access",
+      ...(sid != null ? { sid } : {}),
     },
     process.env.APP_JWT_SIGNING_SECRET,
     { expiresIn: ACCESS_TTL_SECONDS, algorithm: "HS256" }
@@ -189,7 +193,45 @@ export async function mintRefreshToken({ sub, username, createdAt = null, refres
   await indexUserKey(sub, key);
   await indexUserKey(sub, familyKey);
 
-  return { refreshToken: rawToken, refreshHash: hash };
+  return { refreshToken: rawToken, refreshHash: hash, createdAt: sessionCreatedAt };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Rotation grace window
+// rotated:<refreshKey> → the retired token's session payload, for a few
+// seconds after rotation. A device can fire two refreshes with the same token
+// (app resume + WebView /login bounce, cold start + push "Mark read"). Without
+// this, the slower request looks like a replayed stolen token and revokes the
+// whole family — including the token the faster request just handed out —
+// which signs the neighbour out. Inside the window we re-issue instead.
+// ─────────────────────────────────────────────────────────────────────────────
+const ROTATION_GRACE_SECONDS = 30;
+
+function buildRotatedKey(refreshKey) {
+  return `rotated:${refreshKey}`;
+}
+
+/** Must run before the retired token's record is deleted. */
+export async function markRefreshRotated(refreshKey, sessionData) {
+  const redis = await getRedis();
+  const rotatedKey = buildRotatedKey(refreshKey);
+  await redis.setEx(rotatedKey, ROTATION_GRACE_SECONDS, JSON.stringify(sessionData));
+  await indexUserKey(sessionData.sub, rotatedKey);
+}
+
+/** Session payload if this token was rotated within the grace window, else null. */
+export async function getRecentlyRotated(rawRefreshToken) {
+  const parsed = parseRefreshTokenSafe(rawRefreshToken);
+  if (!parsed) return null;
+  const redis = await getRedis();
+  const key = buildRefreshKey(parsed.userId, parsed.createdAt, sha256(rawRefreshToken));
+  const stored = await redis.get(buildRotatedKey(key));
+  if (!stored) return null;
+  try {
+    return typeof stored === "string" ? JSON.parse(stored) : stored;
+  } catch {
+    return null;
+  }
 }
 
 export async function validateRefreshToken(rawRefreshToken) {
@@ -306,12 +348,13 @@ export function parseRefreshTokenSafe(rawToken) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Revocation denylist
-// denylist:<userId> neutralizes an already-issued access token. Access tokens
-// are stateless JWTs (frontdoor only verifies the signature, never Redis), so
-// without this a revoked user keeps walking in until their token expires. On
-// logout we set the key; frontdoor and refresh check it. A genuine fresh OAuth
-// login clears it (re-auth is proof of life — we never block fresh logins).
+// Revocation denylist (per device session)
+// denylist:<userId>:<sid> neutralizes an already-issued access token for one
+// session. Access tokens are stateless JWTs (frontdoor only verifies the
+// signature, never Redis), so without this a logged-out device keeps walking
+// in until its token expires. Scoped to the session, not the user: logging out
+// on one phone must not sign the neighbour out of their other phone. A fresh
+// login gets a new sid, so it is never caught by an old entry.
 //
 // TTL = access-token lifetime: that is the exact window a held access JWT can
 // still verify. After it lapses the token is dead on its own, so the key
@@ -319,26 +362,21 @@ export function parseRefreshTokenSafe(rawToken) {
 // ─────────────────────────────────────────────────────────────────────────────
 const DENYLIST_TTL_SECONDS = ACCESS_TTL_SECONDS;
 
-function buildDenylistKey(userId) {
-  return `denylist:${userId}`;
+function buildDenylistKey(userId, sid) {
+  return `denylist:${userId}:${sid}`;
 }
 
-export async function denyUser(userId) {
-  if (!userId) return;
+export async function denySession(userId, sid) {
+  if (!userId || sid == null) return;
   const redis = await getRedis();
-  await redis.setEx(buildDenylistKey(userId), DENYLIST_TTL_SECONDS, "1");
+  await redis.setEx(buildDenylistKey(userId, sid), DENYLIST_TTL_SECONDS, "1");
 }
 
-export async function allowUser(userId) {
-  if (!userId) return;
+/** Access tokens minted before sid existed carry none; they expire within 15 min. */
+export async function isSessionDenied(userId, sid) {
+  if (!userId || sid == null) return false;
   const redis = await getRedis();
-  await redis.del(buildDenylistKey(userId));
-}
-
-export async function isUserDenied(userId) {
-  if (!userId) return false;
-  const redis = await getRedis();
-  return (await redis.exists(buildDenylistKey(userId))) === 1;
+  return (await redis.exists(buildDenylistKey(userId, sid))) === 1;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

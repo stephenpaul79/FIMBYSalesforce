@@ -16,7 +16,7 @@ import crypto from "crypto";
 import jwt from "jsonwebtoken";
 import { apiHygiene } from "../../lib/api-hygiene.js";
 import { rateLimit } from "../../lib/rate-limit.js";
-import { FIMBY_APP_JWT_AUDIENCE, isUserDenied } from "../../lib/sessions.js";
+import { FIMBY_APP_JWT_AUDIENCE, isSessionDenied } from "../../lib/sessions.js";
 import { mintUpstreamAccessTokenForUsername } from "../../lib/frontdoor-core.js";
 
 const DEBUG = process.env.DEBUG_AUTH === "true";
@@ -119,7 +119,7 @@ export default async function handler(req, res) {
   try {
     const session = requireAppSession(req);
 
-    if (await isUserDenied(session.sub)) {
+    if (await isSessionDenied(session.sub, session.sid)) {
       console.log(JSON.stringify({ event: "push_action_denied", reqId, sub: session.sub }));
       return json(res, 401, { error: "unauthorized" });
     }

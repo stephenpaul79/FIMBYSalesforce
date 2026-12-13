@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
-import { revokeRefreshToken, revokeRefreshFamily, validateRefreshToken, denyUser, FIMBY_APP_JWT_AUDIENCE } from "../lib/sessions.js";
+import { revokeRefreshToken, revokeRefreshFamily, validateRefreshToken, denySession, FIMBY_APP_JWT_AUDIENCE } from "../lib/sessions.js";
 import { apiHygiene } from "../lib/api-hygiene.js";
 import { rateLimit } from "../lib/rate-limit.js";
 
@@ -108,10 +108,10 @@ export default async function handler(req, res) {
     // device happens to hold. Revoke the entire family (every rotated token
     // anchored on this createdAt) so no descendant survives to auto-login.
     // Fall back to single-token revoke if the record predates createdAt.
-    // Neutralize any still-valid access token for this user. Revoking the
+    // Neutralize any still-valid access token for this session. Revoking the
     // refresh family only stops auto-login; the held 15-min access JWT keeps
     // working at frontdoor until this denylist entry blocks it.
-    await denyUser(refreshSub);
+    await denySession(refreshSub, refreshCreatedAt);
 
     log("[LOGOUT] Revoking refresh token family (fp):", refresh_token.slice(0, 8));
     if (typeof refreshCreatedAt === "number" && Number.isFinite(refreshCreatedAt)) {
