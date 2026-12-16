@@ -8,11 +8,10 @@ Do this after schema, Apex/LWC, email template, and Lead import are in the org.
 2. Add **`fimbyChurchSurvey`** to the content region.
 3. Publish the site (or wait for the post-LWC publish already queued).
 
-## Guest profile (manual — do not deploy Profiles)
+## Guest profile / permission set (manual — do not deploy Profiles)
 
-1. Apex class access: **`FimbyChurchSurveyController`**
-2. Object permissions on **`Church_Survey_Response__c`**: create (+ read if needed for guest)
-3. Confirm guest can load the LWC on `/church-survey`
+1. Assign permission set **`FIMBY_Church_Survey`** to the Experience Cloud guest user (covers Apex class + `Church_Survey_Response__c` + Lead survey FLS), **or** grant the same manually on the guest profile.
+2. Confirm guest can load the LWC on `/church-survey` and submit anonymously.
 
 ## Org-wide email
 
@@ -22,9 +21,9 @@ Do this after schema, Apex/LWC, email template, and Lead import are in the org.
 
 ## Campaign
 
-1. Create Campaign e.g. **Church Connection Survey 2026**.
-2. Member statuses: Planned, Sent, Responded, Wants Call, Curious About FIMBY, Unsubscribed (match Apex status strings where used).
-3. Add imported Church_Outreach Leads as members.
+1. ~~Create Campaign e.g. **Church Connection Survey 2026**.~~ Done (`701OL000012bCGjYAM`).
+2. ~~Member statuses: Planned, Sent, Responded, Wants Call, Curious About FIMBY, Unsubscribed.~~ Done.
+3. ~~Add imported Church_Outreach Leads as members.~~ Done (68 Planned).
 
 ## QA
 
