@@ -535,27 +535,33 @@
     flex-shrink: 0;
 }
 
-/* Card footer: badges stack in the left column. The CTA stays on
-   the right and stretches to the height of every badge row. */
+/* Card footer: badges stack tightly on the left. The CTA sits
+   beside that stack and matches its height. */
 .card-footer-bar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
     align-items: stretch;
-    padding: 8px 16px;
+    padding: 6px 16px;
     border-top: 1px solid var(--fimby-divider-subtle);
-    column-gap: 12px;
-    row-gap: 6px;
+    gap: 12px;
 }
 
-/* Allocation pills (Bulk Buy). Stack so "N reserved" sits above
-   "N available" or "Reservations closed", beside the CTA. */
-.footer-alloc-pills {
-    grid-column: 1;
+.footer-leading {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    gap: 6px;
+    gap: 4px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* Allocation pills (Bulk Buy). Stack so "N reserved" sits just
+   above "N available", beside the CTA. */
+.footer-alloc-pills {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
     width: max-content;
     max-width: 100%;
     min-width: 0;
@@ -601,20 +607,16 @@
 }
 
 .footer-engagement {
-    grid-column: 1;
-    align-self: center;
     min-width: 0;
     max-width: 100%;
 }
 
 /* Status pills — Tier 3 decorative badges: inert, flat, always paired with text */
 .footer-status-pills {
-    grid-column: 1;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
-    gap: 6px;
+    gap: 4px;
     width: max-content;
     max-width: 100%;
     min-width: 0;
@@ -698,21 +700,14 @@
 }
 
 .footer-response {
-    grid-column: 2;
-    grid-row: 1 / -1;
     display: flex;
+    flex: 0 0 auto;
     align-self: stretch;
 }
 
 .footer-response button {
     height: 100%;
     box-sizing: border-box;
-}
-
-@media (max-width: 480px) {
-    .card-footer-bar {
-        padding: 10px 16px;
-    }
 }
 
 .response-pill {

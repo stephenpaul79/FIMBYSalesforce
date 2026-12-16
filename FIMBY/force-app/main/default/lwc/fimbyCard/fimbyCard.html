@@ -250,22 +250,24 @@
         <!-- Default Footer Bar (full-size pill + engagement count) -->
         <template lwc:if={showDefaultFooter}>
             <div class="card-footer-bar">
-                <template lwc:if={hasAllocationPills}>
-                    <div class="footer-alloc-pills">
-                        <template for:each={allocationPills} for:item="pill">
-                            <span key={pill.key} class={pill.cssClass}>{pill.label}</span>
-                        </template>
+                <div class="footer-leading">
+                    <template lwc:if={hasAllocationPills}>
+                        <div class="footer-alloc-pills">
+                            <template for:each={allocationPills} for:item="pill">
+                                <span key={pill.key} class={pill.cssClass}>{pill.label}</span>
+                            </template>
+                        </div>
+                    </template>
+                    <template lwc:if={hasStatusPills}>
+                        <div class="footer-status-pills">
+                            <template for:each={computedStatusPills} for:item="pill">
+                                <span key={pill.key} class={pill.cssClass}>{pill.label}</span>
+                            </template>
+                        </div>
+                    </template>
+                    <div lwc:if={showEngagement} class="footer-engagement">
+                        <span class="engagement-text">{engagementText}</span>
                     </div>
-                </template>
-                <template lwc:if={hasStatusPills}>
-                    <div class="footer-status-pills">
-                        <template for:each={computedStatusPills} for:item="pill">
-                            <span key={pill.key} class={pill.cssClass}>{pill.label}</span>
-                        </template>
-                    </div>
-                </template>
-                <div lwc:if={showEngagement} class="footer-engagement">
-                    <span class="engagement-text">{engagementText}</span>
                 </div>
                 <div lwc:if={showResponseButton} class="footer-response">
                     <button type="button" class={computedResponsePillClass} disabled={isResponseDisabled} aria-disabled={isResponseDisabled} onclick={handleResponseClick}>
