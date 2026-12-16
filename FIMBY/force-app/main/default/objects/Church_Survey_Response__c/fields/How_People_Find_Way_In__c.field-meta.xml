@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>How_People_Find_Way_In__c</fullName>
+    <label>How People Find Way In</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <visibleLines>4</visibleLines>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>A friend or neighbour invited them</fullName>
+                <default>false</default>
+                <label>A friend or neighbour invited them</label>
+            </value>
+            <value>
+                <fullName>A neighbour from our church was there for them in a hard season</fullName>
+                <default>false</default>
+                <label>A neighbour from our church was there for them in a hard season</label>
+            </value>
+            <value>
+                <fullName>Their lives regularly crossed paths with someone from our church</fullName>
+                <default>false</default>
+                <label>Their lives regularly crossed paths with someone from our church</label>
+            </value>
+            <value>
+                <fullName>An event, program, or community meal</fullName>
+                <default>false</default>
+                <label>An event, program, or community meal</label>
+            </value>
+            <value>
+                <fullName>They found us online</fullName>
+                <default>false</default>
+                <label>They found us online</label>
+            </value>
+            <value>
+                <fullName>A life change (move, new baby, loss, crisis)</fullName>
+                <default>false</default>
+                <label>A life change (move, new baby, loss, crisis)</label>
+            </value>
+            <value>
+                <fullName>They walked in on their own</fullName>
+                <default>false</default>
+                <label>They walked in on their own</label>
+            </value>
+            <value>
+                <fullName>We don&apos;t really know</fullName>
+                <default>false</default>
+                <label>We don&apos;t really know</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

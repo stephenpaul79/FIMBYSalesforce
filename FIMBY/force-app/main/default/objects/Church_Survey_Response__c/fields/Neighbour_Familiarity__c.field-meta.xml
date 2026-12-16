@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Neighbour_Familiarity__c</fullName>
+    <label>Neighbour Familiarity</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>By name and by story</fullName>
+                <default>false</default>
+                <label>By name and by story</label>
+            </value>
+            <value>
+                <fullName>Well enough to wave and chat</fullName>
+                <default>false</default>
+                <label>Well enough to wave and chat</label>
+            </value>
+            <value>
+                <fullName>Barely, mostly in passing</fullName>
+                <default>false</default>
+                <label>Barely, mostly in passing</label>
+            </value>
+            <value>
+                <fullName>It varies a lot</fullName>
+                <default>false</default>
+                <label>It varies a lot</label>
+            </value>
+            <value>
+                <fullName>Honestly, we&apos;re not sure</fullName>
+                <default>false</default>
+                <label>Honestly, we&apos;re not sure</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

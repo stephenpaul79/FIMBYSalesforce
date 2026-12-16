@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Staying_Barriers__c</fullName>
+    <label>Staying Barriers</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <visibleLines>4</visibleLines>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No clear next step after Sunday</fullName>
+                <default>false</default>
+                <label>No clear next step after Sunday</label>
+            </value>
+            <value>
+                <fullName>Follow-up depends on who notices, so it&apos;s uneven</fullName>
+                <default>false</default>
+                <label>Follow-up depends on who notices, so it&apos;s uneven</label>
+            </value>
+            <value>
+                <fullName>Hard to find a group that fits</fullName>
+                <default>false</default>
+                <label>Hard to find a group that fits</label>
+            </value>
+            <value>
+                <fullName>They want a low-pressure way to belong first</fullName>
+                <default>false</default>
+                <label>They want a low-pressure way to belong first</label>
+            </value>
+            <value>
+                <fullName>Time, childcare, or distance</fullName>
+                <default>false</default>
+                <label>Time, childcare, or distance</label>
+            </value>
+            <value>
+                <fullName>Friendships don&apos;t form beyond the gathering</fullName>
+                <default>false</default>
+                <label>Friendships don&apos;t form beyond the gathering</label>
+            </value>
+            <value>
+                <fullName>We don&apos;t really know</fullName>
+                <default>false</default>
+                <label>We don&apos;t really know</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

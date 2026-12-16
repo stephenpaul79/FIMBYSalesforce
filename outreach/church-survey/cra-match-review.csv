@@ -1,0 +1,69 @@
+Church,Municipality,Domain,CRA_BN,CRA_Legal_Name,CRA_City,Revenue_4700,Match,Method
+The Bridge Church,North Vancouver,bridgenorthvan.ca,118883867RR0001,THE BRIDGE COMMUNITY CHURCH OF NORTH VANCOUVER,NORTH VANCOUVER,21787027,high,name_city_fuzzy
+Broadway Church,Vancouver,broadwaychurch.com,106812811RR0001,BROADWAY PENTECOSTAL CHURCH,VANCOUVER,12146425,high,name_city_fuzzy
+North Langley Community Church,Langley,nlcc.ca,808945893RR0001,NORTH LANGLEY COMMUNITY CHURCH,LANGLEY,10054664,high,name_city_fuzzy
+Willingdon Church,Burnaby,willingdon.org,802772277RR0001,WILLINGDON CHURCH,BURNABY,9774129,high,override
+Tenth Church,Vancouver,tenth.ca,119210391RR0001,TENTH AVENUE ALLIANCE CHURCH OF THE CHRISTIAN AND MISSIONARY ALLIANCE,VANCOUVER,6406566,high,name_city_fuzzy
+Centre Church,Vancouver,centrechurch.ca,841456031RR0001,CENTRE CHURCH VANCOUVER,VANCOUVER,5105528,high,name_city_fuzzy
+St. Andrew's-Wesley United Church,Vancouver,standrewswesley.com,108006669RR0001,ST. ANDREW'S WESLEY UNITED CHURCH,VANCOUVER,4985258,high,name_city_fuzzy
+Peace Portal Alliance Church,Surrey,peaceportalchurch.com,132023003RR0001,PEACE PORTAL ALLIANCE CHURCH OF THE CHRISTIAN & MISSIONARY ALLIANCE CDN PACIFIC DISTRICT,SURREY,4563193,high,name_city_fuzzy
+Vancouver Chinese Baptist Church,Vancouver,vcbc.ca,108166471RR0001,VANCOUVER CHINESE BAPTIST CHURCH,VANCOUVER,4126332,high,name_city_fuzzy
+Covenant City Church,Richmond,covenantcity.ca,814302253RR0001,CHRIST CITY CHURCH,VANCOUVER,3305384,high,parent_charity
+Burnaby Alliance Church,Burnaby,bacfamily.org,118821545RR0001,BURNABY ALLIANCE CHURCH,BURNABY,2592044,high,override
+West Vancouver United Church,West Vancouver,wvuc.bc.ca,130554876RR0001,WEST VANCOUVER UNITED CHURCH,WEST VANCOUVER,2022367,high,name_city_fuzzy
+Holy Cross Catholic Church,Burnaby,holycross.rcav.org,118849470RR0017,ROMAN CATHOLIC ARCHBISHOP OF VANCOUVER,BURNABY,1991094,review,name_city_fuzzy
+Holy Rosary Cathedral,Vancouver,holyrosarycathedral.org,118849470RR0013,ROMAN CATHOLIC ARCHBISHOP OF VANCOUVER,VANCOUVER,1929854,high,name_city_fuzzy
+North Shore Alliance Church,North Vancouver,nsac.bc.ca,852814615RR0001,NORTH SHORE ALLIANCE CHURCH OF THE CHRISTIAN AND MISSIONARY ALLIANCE IN CANADA,NORTH VANCOUVER,1910809,high,name_city_fuzzy
+Willoughby Christian Reformed Church,Langley,willoughbychurch.com,118917491RR0001,WILLOUGHBY CHRISTIAN REFORMED CHURCH,LANGLEY,1806588,high,name_city_fuzzy
+Riverside Community Church,Port Coquitlam,rside.ca,107396905RR0076,FOURSQUARE GOSPEL CHURCH OF CANADA,PORT COQUITLAM,1757683,high,name_city_fuzzy
+Christ Church Cathedral,Vancouver,thecathedral.ca,106917958RR0001,CHRIST CHURCH PARISH VANCOUVER BC,VANCOUVER,1580453,high,override
+South Delta Baptist Church,Delta,southdelta.org,107995326RR0001,SOUTH DELTA BAPTIST CHURCH,DELTA,1564120,high,name_city_fuzzy
+Pacific Spirit United Church,Vancouver,pacificspirituc.com,119130417RR0001,Pacific Spirit United Church,VANCOUVER,1410046,high,name_city_fuzzy
+New Westminster Christian Reformed Church,Burnaby,nwcrc.ca,119233054RR0001,The First Christian Reformed Church of New Westminster  B.C.,BURNABY,1153554,high,override
+Town + Field Church,Langley,townandfield.ca,107596025RR0001,TOWN AND FIELD CHURCH,LANGLEY,1139095,high,name_city_fuzzy
+Revive Richmond (Capstan Alliance),Richmond,cacweb.ca,726543119RR0001,RICHMOND CAPSTAN ALLIANCE CHURCH,RICHMOND,1115216,high,override
+Faith Fellowship Baptist Church,Vancouver,gmail.com,107373763RR0001,FAITH FELLOWSHIP BAPTIST CHURCH,VANCOUVER,1079023,high,name_city_fuzzy
+Nelson Avenue Church,Burnaby,nacchurch.org,118857150RR0001,NELSON AVENUE COMMUNITY CHURCH,BURNABY,1069962,high,name_city_fuzzy
+Dwelling Place,Coquitlam,dwellingplace.ca,107396905RR0041,FOURSQUARE GOSPEL CHURCH OF CANADA,COQUITLAM,1063726,high,name_city_fuzzy
+White Rock Baptist Church,Surrey,wrbc.ca,108207192RR0001,WHITE ROCK BAPTIST CHURCH,SURREY,1033579,high,name_city_fuzzy
+Mount Seymour United Church,North Vancouver,gmail.com,107010555RR0001,MOUNT SEYMOUR UNITED CHURCH,NORTH VANCOUVER,995252,high,name_city_fuzzy
+Forest City Church,Burnaby,forestcitychurch.ca,795446673RR0001,FOREST CITY CHURCH,BURNABY,932251,high,name_city_fuzzy
+Port Moody Pacific Grace MB Church,Port Moody,pmpgmbc.ca,889596458RR0001,PORT MOODY PACIFIC GRACE MB CHURCH,PORT MOODY,900615,high,name_city_fuzzy
+New Life Assembly,Surrey,gmail.com,107832271RR0001,NEW LIFE MINISTRIES,SURREY,821479,high,override
+New Life Christian Fellowship,Surrey,nlchristian.ca,107832271RR0001,NEW LIFE MINISTRIES,SURREY,821479,high,name_city_fuzzy
+Richmond Baptist Church,Richmond,richmondbaptist.com,119118768RR0001,RICHMOND BAPTIST CHURCH,RICHMOND,811051,high,name_city_fuzzy
+Surrey Alliance Church,Surrey,surreyalliancechurch.org,119206472RR0001,SURREY ALLIANCE CHURCH,SURREY,808970,high,override
+Ladner Baptist Church,Delta,ladnerbaptist.ca,131894578RR0001,LADNER REGULAR BAPTIST CHURCH OF LADNER  BRITISH COLUMBIA,DELTA,659750,high,name_city_fuzzy
+Richmond Alliance Church,Richmond,richmondalliancechurch.com,107894867RR0001,RICHMOND ALLIANCE CHURCH,RICHMOND,641547,high,override
+West Vancouver Baptist Church,West Vancouver,westvanbaptist.com,132024464RR0001,WEST VANCOUVER BAPTIST CHURCH,WEST VANCOUVER,606367,high,name_city_fuzzy
+River Valley Church Vancouver,Delta,rivervalleyvan.org,827896853RR0001,RIVER VALLEY CHURCH VANCOUVER,DELTA,598539,high,name_city_fuzzy
+Reality Church Vancouver,Vancouver,realityvancouver.com,845513894RR0001,REALITY CHURCH OF METRO VANCOUVER SOCIETY,VANCOUVER,525736,high,name_city_fuzzy
+Lynn Valley United Church,North Vancouver,lynnvalleychurch.com,119026581RR0001,LYNN VALLEY UNITED CHURCH,NORTH VANCOUVER,525475,high,name_city_fuzzy
+Centre Point Church,Langley,thisiscentrepoint.org,833762859RR0001,CENTRE POINT CHURCH,BURNABY,426400,high,override
+Aldergrove Alliance Church,Langley,aldergrovealliance.org,106696537RR0001,ALDERGROVE ALLIANCE CHURCH,ALDERGROVE,413677,high,name_city_fuzzy
+Capilano Christian Community (Cap Church),North Vancouver,capchurch.ca,118837723RR0001,CAPILANO CHRISTIAN COMMUNITY SOCIETY,NORTH VANCOUVER,405763,high,override
+Port Kells Church,Surrey,portkellschurch.com,119096998RR0001,PORT KELLS CHURCH,SURREY,393217,high,name_city_fuzzy
+Coast Hills Community Church,Surrey,coasthillschurch.com,859383341RR0001,COAST HILLS COMMUNITY CHURCH,SURREY,292772,high,name_city_fuzzy
+Burnaby North Baptist Church,Burnaby,bnbc.ca,118821636RR0001,BURNABY NORTH BAPTIST CHURCH,N BURNABY,246200,high,name_city_fuzzy
+Langley Vineyard,Langley,langleyvineyard.com,119286482RR0001,VINEYARD CHRISTIAN FELLOWSHIP,LANGLEY,238491,high,override
+Kitsilano Christian Community Church,Vancouver,kitschurch.com,130841612RR0001,KITSILANO CHRISTIAN COMMUNITY,VANCOUVER,177890,high,override
+First Lutheran Church,Vancouver,gmail.com,118918390RR0001,"FIRST LUTHERAN CHURCH OF VANCOUVER, BRITISH COLUMBIA",VANCOUVER,184358,high,override
+Bridge Community Church,Langley,telus.net,895681047RR0001,BRIDGE COMMUNITY CHURCH,LANGLEY,85307,high,override
+Redeemer City Church,Surrey,redeemercity.ca,700217425RR0001,REDEEMER CITY CHURCH,SURREY,,high,name_city_fuzzy
+Northview Community Church,North Vancouver,northview.org,847519618RR0001,NORTHVIEW COMMUNITY CHURCH,ABBOTSFORD,14132083,high,override
+Christ Church Kitsilano,Vancouver,christchurchkitsilano.ca,814302253RR0001,CHRIST CITY CHURCH,VANCOUVER,3305384,high,parent_charity
+Christ City Church,Vancouver,christcitychurch.ca,814302253RR0001,CHRIST CITY CHURCH,VANCOUVER,3305384,high,name_city_fuzzy
+Sunrise Church,Vancouver,sunrisechurchvancouver.ca,814302253RR0001,CHRIST CITY CHURCH,VANCOUVER,3305384,high,parent_charity
+Granville Chapel,Vancouver,granvillechapel.com,118946409RR0001,GRANVILLE CHAPEL,VANCOUVER,2983292,high,name_city_fuzzy
+Valley Church (Lynn Valley Full Gospel),North Vancouver,valleychurch.ca,119026557RR0001,LYNN VALLEY FULL GOSPEL CHURCH,NORTH VANCOUVER,865130,high,name_city_fuzzy
+Church of God in Vancouver,Vancouver,churchofgodinvan.org,873217004RR0001,THE CHURCH OF GOD IN VANCOUVER,VANCOUVER,748605,high,override
+Cedar Park Church,Delta,cedarparkchurch.org,106883333RR0001,REFUGE CHURCH LADNER,DELTA,549144,high,override
+St. Francis-in-the-Wood Church,West Vancouver,telus.net,129620902RR0001,PARISH OF ST-FRANCIS-IN-THE-WOOD,WEST VANCOUVER,446153,high,name_city_fuzzy
+St. David's United Church,West Vancouver,stdavidsunited.com,108012550RR0001,ST. DAVID'S UNITED CHURCH,WEST VANCOUVER,425395,high,name_city_fuzzy
+North Shore Christian Centre,North Vancouver,northshorechristiancentre.com,132883398RR0001,THE KINGS TEMPLE MISSIONARY SOCIETY,NORTH VANCOUVER,416582,high,override
+Revolution Church,West Vancouver,revolutionvancouver.com,806104451RR0001,REVOLUTION CHURCH SOCIETY,WEST VANCOUVER,353602,high,name_city_fuzzy
+Living Hope Christian Church,New Westminster,livinghopebc.ca,853822138RR0001,LIVING HOPE CHRISTIAN CHURCH,NEW WESTMINSTER,313025,high,name_city_fuzzy
+Tsawwassen United Church,Delta,telus.net,108144387RR0001,TSAWWASSEN PASTORAL CHARGE,DELTA,295403,high,override
+Langley Mennonite Fellowship,Langley,langleymennonite.ca,119005387RR0001,LANGLEY MENNONITE FELLOWSHIP,LANGLEY,283089,high,name_city_fuzzy
+North Shore Bethel Church,North Vancouver,northshorebethel.com,892466012RR0001,NORTH SHORE BETHEL CHRISTIAN MB CHURCH,NORTH VANCOUVER,132949,high,name_city_fuzzy
+TriCity Church,Port Coquitlam,tricitychurch.ca,892583212RR0001,TRICITY CHINESE CHRISTIAN CHURCH (MENNONITE BRETHREN),PORT COQUITLAM,112379,high,name_city_fuzzy

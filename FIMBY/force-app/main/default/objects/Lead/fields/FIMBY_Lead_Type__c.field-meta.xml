@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>FIMBY_Lead_Type__c</fullName>
     <description>Type of FIMBY sign-up that created this Lead.</description>
@@ -24,6 +24,12 @@
                 <default>false</default>
                 <label>Community Group Startup</label>
             </value>
+            <value>
+                <fullName>Church_Outreach</fullName>
+                <default>false</default>
+                <label>Church Outreach</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
+

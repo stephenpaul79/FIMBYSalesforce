@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>How_Word_Reaches__c</fullName>
+    <label>How Word Reaches</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <visibleLines>4</visibleLines>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Stories shared in a small group or gathering</fullName>
+                <default>false</default>
+                <label>Stories shared in a small group or gathering</label>
+            </value>
+            <value>
+                <fullName>Mentioned in conversation with a pastor or staff</fullName>
+                <default>false</default>
+                <label>Mentioned in conversation with a pastor or staff</label>
+            </value>
+            <value>
+                <fullName>Shared in a prayer request or praise</fullName>
+                <default>false</default>
+                <label>Shared in a prayer request or praise</label>
+            </value>
+            <value>
+                <fullName>Posted online or in a group chat</fullName>
+                <default>false</default>
+                <label>Posted online or in a group chat</label>
+            </value>
+            <value>
+                <fullName>We celebrate it publicly (announcements, testimonies)</fullName>
+                <default>false</default>
+                <label>We celebrate it publicly (announcements, testimonies)</label>
+            </value>
+            <value>
+                <fullName>It mostly happens out of sight</fullName>
+                <default>false</default>
+                <label>It mostly happens out of sight</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

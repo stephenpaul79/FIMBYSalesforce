@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approaches_Tried__c</fullName>
+    <label>Approaches Tried</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <visibleLines>4</visibleLines>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Block parties or street gatherings</fullName>
+                <default>false</default>
+                <label>Block parties or street gatherings</label>
+            </value>
+            <value>
+                <fullName>A neighbourhood-focused campaign or teaching series (e.g. The Art of Neighboring)</fullName>
+                <default>false</default>
+                <label>A neighbourhood-focused campaign or teaching series (e.g. The Art of Neighboring)</label>
+            </value>
+            <value>
+                <fullName>Small groups organized by neighbourhood</fullName>
+                <default>false</default>
+                <label>Small groups organized by neighbourhood</label>
+            </value>
+            <value>
+                <fullName>Facebook, WhatsApp, or Nextdoor groups</fullName>
+                <default>false</default>
+                <label>Facebook, WhatsApp, or Nextdoor groups</label>
+            </value>
+            <value>
+                <fullName>Meal trains or sign-up sheets</fullName>
+                <default>false</default>
+                <label>Meal trains or sign-up sheets</label>
+            </value>
+            <value>
+                <fullName>A tool or lending library</fullName>
+                <default>false</default>
+                <label>A tool or lending library</label>
+            </value>
+            <value>
+                <fullName>Community meals open to neighbours</fullName>
+                <default>false</default>
+                <label>Community meals open to neighbours</label>
+            </value>
+            <value>
+                <fullName>Not yet</fullName>
+                <default>false</default>
+                <label>Not yet</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

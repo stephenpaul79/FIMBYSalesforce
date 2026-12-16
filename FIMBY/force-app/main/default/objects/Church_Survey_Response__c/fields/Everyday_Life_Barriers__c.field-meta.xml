@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Everyday_Life_Barriers__c</fullName>
+    <label>Everyday Life Barriers</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <visibleLines>4</visibleLines>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not knowing neighbours well enough to ask or offer</fullName>
+                <default>false</default>
+                <label>Not knowing neighbours well enough to ask or offer</label>
+            </value>
+            <value>
+                <fullName>Feeling awkward about asking for anything</fullName>
+                <default>false</default>
+                <label>Feeling awkward about asking for anything</label>
+            </value>
+            <value>
+                <fullName>Not wanting to seem pushy or like they have an agenda</fullName>
+                <default>false</default>
+                <label>Not wanting to seem pushy or like they have an agenda</label>
+            </value>
+            <value>
+                <fullName>Busy lives, with little time at home</fullName>
+                <default>false</default>
+                <label>Busy lives, with little time at home</label>
+            </value>
+            <value>
+                <fullName>Not knowing what neighbours might need or have to share</fullName>
+                <default>false</default>
+                <label>Not knowing what neighbours might need or have to share</label>
+            </value>
+            <value>
+                <fullName>Safety or privacy concerns</fullName>
+                <default>false</default>
+                <label>Safety or privacy concerns</label>
+            </value>
+            <value>
+                <fullName>Apartment or condo living makes it harder to meet</fullName>
+                <default>false</default>
+                <label>Apartment or condo living makes it harder to meet</label>
+            </value>
+            <value>
+                <fullName>Not sure, we haven&apos;t talked about it</fullName>
+                <default>false</default>
+                <label>Not sure, we haven&apos;t talked about it</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
