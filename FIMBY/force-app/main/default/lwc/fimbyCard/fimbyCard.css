@@ -548,12 +548,15 @@
     gap: 8px 12px;
 }
 
-/* Allocation pills (Bulk Buy compact view) */
+/* Allocation pills (Bulk Buy). Do not shrink under the CTA —
+   a closed buy shows "N reserved" plus "Reservations closed". */
 .footer-alloc-pills {
     display: flex;
     align-items: center;
     gap: 8px;
-    flex: 1;
+    flex: 1 0 auto;
+    width: max-content;
+    max-width: 100%;
     min-width: 0;
 }
 
@@ -612,7 +615,9 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    flex: 1;
+    flex: 1 0 auto;
+    width: max-content;
+    max-width: 100%;
     min-width: 0;
 }
 
