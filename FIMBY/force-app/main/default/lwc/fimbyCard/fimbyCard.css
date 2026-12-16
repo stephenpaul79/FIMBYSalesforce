@@ -597,11 +597,13 @@
 }
 
 .footer-engagement {
-    flex: 1 1 auto;
-    /* Stay as wide as the label until the label itself is wider than the row.
-       That forces the CTA onto the next line instead of overlapping the count. */
-    min-width: min(100%, max-content);
+    /* Grow to fill leftover space, but do not shrink below the label.
+       A percentage min-width is cyclic in a flex item and was ignored,
+       which let the count paint under the button. */
+    flex: 1 0 auto;
+    width: max-content;
     max-width: 100%;
+    min-width: 0;
 }
 
 /* Status pills — Tier 3 decorative badges: inert, flat, always paired with text */
