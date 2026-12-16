@@ -535,26 +535,27 @@
     flex-shrink: 0;
 }
 
-/* Card Footer Bar — response pill + engagement count.
-   Wrap only when the count and the button cannot share the row,
-   so a long "N neighbours replied" never paints under the CTA. */
+/* Card footer: badges stack in the left column. The CTA stays on
+   the right and stretches to the height of every badge row. */
 .card-footer-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
     padding: 8px 16px;
     border-top: 1px solid var(--fimby-divider-subtle);
-    gap: 8px 12px;
+    column-gap: 12px;
+    row-gap: 6px;
 }
 
-/* Allocation pills (Bulk Buy). Do not shrink under the CTA —
-   a closed buy shows "N reserved" plus "Reservations closed". */
+/* Allocation pills (Bulk Buy). Stack so "N reserved" sits above
+   "N available" or "Reservations closed", beside the CTA. */
 .footer-alloc-pills {
+    grid-column: 1;
     display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: 1 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
     width: max-content;
     max-width: 100%;
     min-width: 0;
@@ -600,22 +601,20 @@
 }
 
 .footer-engagement {
-    /* Grow to fill leftover space, but do not shrink below the label.
-       A percentage min-width is cyclic in a flex item and was ignored,
-       which let the count paint under the button. */
-    flex: 1 0 auto;
-    width: max-content;
-    max-width: 100%;
+    grid-column: 1;
+    align-self: center;
     min-width: 0;
+    max-width: 100%;
 }
 
 /* Status pills — Tier 3 decorative badges: inert, flat, always paired with text */
 .footer-status-pills {
+    grid-column: 1;
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    flex: 1 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
     width: max-content;
     max-width: 100%;
     min-width: 0;
@@ -699,19 +698,20 @@
 }
 
 .footer-response {
-    flex-shrink: 0;
-    margin-left: auto;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    display: flex;
+    align-self: stretch;
+}
+
+.footer-response button {
+    height: 100%;
+    box-sizing: border-box;
 }
 
 @media (max-width: 480px) {
     .card-footer-bar {
         padding: 10px 16px;
-    }
-
-    .footer-alloc-pills,
-    .footer-status-pills {
-        flex-wrap: wrap;
-        justify-content: flex-start;
     }
 }
 
