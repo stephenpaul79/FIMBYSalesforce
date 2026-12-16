@@ -535,14 +535,17 @@
     flex-shrink: 0;
 }
 
-/* Card Footer Bar — response pill + engagement count */
+/* Card Footer Bar — response pill + engagement count.
+   Wrap only when the count and the button cannot share the row,
+   so a long "N neighbours replied" never paints under the CTA. */
 .card-footer-bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     padding: 8px 16px;
     border-top: 1px solid var(--fimby-divider-subtle);
-    gap: 12px;
+    gap: 8px 12px;
 }
 
 /* Allocation pills (Bulk Buy compact view) */
@@ -594,8 +597,11 @@
 }
 
 .footer-engagement {
-    flex: 1;
-    min-width: 0;
+    flex: 1 1 auto;
+    /* Stay as wide as the label until the label itself is wider than the row.
+       That forces the CTA onto the next line instead of overlapping the count. */
+    min-width: min(100%, max-content);
+    max-width: 100%;
 }
 
 /* Status pills — Tier 3 decorative badges: inert, flat, always paired with text */
@@ -671,6 +677,10 @@
 }
 
 .engagement-text {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: 13px;
     font-weight: 500;
     color: var(--fimby-text-secondary);

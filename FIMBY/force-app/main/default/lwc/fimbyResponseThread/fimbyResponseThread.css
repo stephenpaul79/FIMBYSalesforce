@@ -108,7 +108,7 @@
 
 @media (max-width: 767px) {
     .thread-header {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         padding: 8px 10px;
         gap: 6px;
         transition: transform 0.3s ease;
@@ -136,9 +136,23 @@
         font-size: 10px;
     }
     .header-right {
+        width: auto;
+        flex: 0 0 auto;
+        justify-content: flex-end;
+        padding-left: 0;
+        margin-left: auto;
+    }
+    /* Accept / Decline / Complete / Cancel need a second row.
+       A kebab on its own stays beside the title. */
+    .thread-header:has(.header-actions .action-btn) {
+        flex-wrap: wrap;
+    }
+    .thread-header:has(.header-actions .action-btn) .header-right {
         width: 100%;
+        flex: 1 1 100%;
         justify-content: space-between;
         padding-left: 38px;
+        margin-left: 0;
     }
     .header-meta,
     .header-actions {
