@@ -768,9 +768,9 @@
 .library-listed-snippet {
     display: block;
     margin-top: 4px;
-    font-size: 13px;
-    line-height: 1.4;
-    color: var(--fimby-text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--fimby-text-primary);
     overflow-wrap: anywhere;
 }
 
