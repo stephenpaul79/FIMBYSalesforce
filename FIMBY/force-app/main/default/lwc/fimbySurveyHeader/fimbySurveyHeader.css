@@ -45,8 +45,8 @@
     display: flex;
     flex-wrap: nowrap;
     align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: flex-start;
+    gap: 6px;
     width: 100%;
     white-space: nowrap;
 }
@@ -58,9 +58,9 @@
 .sv-wordmark:active {
     display: inline;
     color: #D9CEBC;
-    font-size: clamp(0.62rem, 3.15vw, 0.875rem);
+    font-size: clamp(0.78rem, 4.15vw, 1rem);
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     line-height: 1.2;
     text-decoration: none;
     text-transform: uppercase;
@@ -71,8 +71,8 @@
     display: inline;
     flex-shrink: 0;
     margin: 0;
-    font-size: clamp(0.62rem, 3vw, 0.8125rem);
-    letter-spacing: 0.04em;
+    font-size: clamp(0.78rem, 4.15vw, 1rem);
+    letter-spacing: 0.03em;
     color: #D9CEBC;
     white-space: nowrap;
 }
@@ -134,7 +134,7 @@
     }
 
     .hybrid-mark {
-        font-size: 0.8125rem;
+        font-size: 0.9375rem;
     }
 
     .header-tagline {
