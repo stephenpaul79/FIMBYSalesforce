@@ -2,24 +2,24 @@ Hi {!Lead.FirstName},
 
 {!Lead.Personalization_Hook__c}
 
-My name is Stephen Rathjen. I'm a longtime member and serve on the board at Strathcona Vineyard, a small church in the DTES. We've been in this neighbourhood a long time. Community still doesn't come easy. Busy lives, easy to stay in our own lanes, and a real gap between Sunday and the rest of the week.
+My name is Stephen Rathjen. I'm a part of the Strathcona Vineyard, a small church in the DTES. I also serve on its board. I've been in this neighbourhood a long time, and I know that community doesn't come easy. Our busy lives make it easy to stay in our own lanes, and for some there can be a real gap connecting with others outside of Sundays.
 
-I've been wondering how your congregation and the neighbours around you share everyday life before someone walks in on a Sunday: borrowing, lending, asking, offering, trusting one another. What do you see working? What gets in the way?
+As we have wrestled with this, I've been wondering how your congregation and the neighbours around you share everyday life outside Sundays: borrowing, lending, asking, offering, trusting one another. What do you see working? What gets in the way?
 
-When you have a few quiet minutes, would you be open to sharing your perspective on that? I put together a few questions, mostly checkboxes, with room for a line in your own words if something matters. No rush; here's the link:
+Would you be open to sharing your insights? If you have a few quiet minutes, I would be grateful. I put together a few questions, mostly checkboxes, with room for a line in your own words if something matters. No rush; here's the link:
 
 {!Lead.Survey_URL__c}
 
-If it would help, you can also ask at the end for a brief call or a summary of what other leaders shared.
+If you have more to tell, you can ask at the end for a brief call, or for a summary of what other leaders shared.
 
-If you'd rather not hear from me about this, you're welcome to unsubscribe here: {!Lead.Survey_Unsubscribe_URL__c} (or reply "unsubscribe").
+If you'd rather not hear from me about this, you're welcome to unsubscribe: {!Lead.Survey_Unsubscribe_URL__c} (or reply "unsubscribe").
 
 Thanks for your time, and for whatever you're willing to share. Glad we're in this together, moving the kingdom forward bit by bit.
 
 Stephen Rathjen
-Vancouver · Strathcona Vineyard
+DTES Vancouver · Strathcona Vineyard
 
-PS: I've been building FIMBY (https://fimby.com), a neighbourhood mutual-aid tool, mostly with our church in mind. Your answers help us listen well here, and help me understand whether that's our story alone or something other congregations might find useful.
+PS: I've been building FIMBY (https://fimby.com), a neighbour-connecting tool, mostly with our church in mind. Your answers help us listen well here, and help me understand whether that's our story alone or something other congregations might find useful.
 
 ---
 FIMBY / Stephen Rathjen
