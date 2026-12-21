@@ -259,7 +259,7 @@ p {
     align-items: center;
     justify-content: center;
     padding: 16px;
-    z-index: 10051;
+    z-index: 100010;
 }
 
 .note-modal {
@@ -328,19 +328,32 @@ p {
     margin-bottom: 0;
 }
 
+.fimby-info-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+}
+
 .store-badges {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 8px;
-    margin-top: 12px;
+    gap: 6px;
+    min-width: 0;
 }
 
 .store-badges img {
     display: block;
-    height: 36px;
+    height: 32px;
     width: auto;
+    opacity: 0.62;
     pointer-events: none;
+}
+
+.fimby-info-footer .nav-btn {
+    flex-shrink: 0;
 }
 
 @media (min-width: 640px) {
