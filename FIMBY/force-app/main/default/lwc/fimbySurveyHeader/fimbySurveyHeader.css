@@ -9,21 +9,24 @@
 }
 
 .header-inner {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+        "logo lockup"
+        "tagline tagline";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 6px;
     max-width: 800px;
     margin: 0 auto;
     padding: 12px 16px;
     box-sizing: border-box;
 }
 
-.sv-brand {
+.sv-logo-link {
+    grid-area: logo;
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-width: 0;
     min-height: 44px;
     text-decoration: none;
 }
@@ -32,76 +35,118 @@
     display: block;
     height: 44px;
     width: auto;
-    flex-shrink: 0;
 }
 
-.brand-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
+.header-copy,
+.header-lockup {
+    display: contents;
+}
+
+.header-lockup {
+    white-space: nowrap;
 }
 
 .sv-wordmark {
-    display: block;
+    grid-area: lockup;
+    display: inline;
     color: #D9CEBC;
-    font-size: 0.875rem;
+    font-size: clamp(0.62rem, 3.15vw, 0.875rem);
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
     line-height: 1.2;
+    text-decoration: none;
     text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.hybrid-mark {
+    display: inline;
+    margin: 0 0 0 8px;
+    font-size: clamp(0.62rem, 3vw, 0.8125rem);
+    letter-spacing: 0.04em;
+    color: #D9CEBC;
+    white-space: nowrap;
 }
 
 .header-tagline {
-    display: block;
+    grid-area: tagline;
+    margin: 0;
+    width: 100%;
     color: #D9CEBC;
     font-size: 0.75rem;
     font-weight: 400;
     letter-spacing: 0;
     line-height: 1.35;
-    text-transform: none;
-}
-
-.hybrid-mark {
-    margin: 2px 0 0;
-    flex-shrink: 0;
-    font-size: 0.8125rem;
-    letter-spacing: 0.04em;
-    color: #D9CEBC;
 }
 
 .hybrid-with {
     opacity: 0.75;
-    margin-right: 6px;
+    margin-right: 4px;
+}
+
+.hybrid-mark a,
+.sv-wordmark {
+    color: #D9CEBC;
 }
 
 .hybrid-mark a {
-    color: #D9CEBC;
     text-decoration: none;
     font-weight: 600;
 }
 
 .hybrid-mark a:focus-visible,
-.sv-brand:focus-visible {
+.sv-wordmark:focus-visible,
+.sv-logo-link:focus-visible {
     outline: 2px solid #D9CEBC;
     outline-offset: 3px;
 }
 
-@media (min-width: 768px) {
-    .header-inner {
-        padding: 14px 24px;
-        align-items: center;
+@media (max-width: 767px) {
+    .header-lockup {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: baseline;
+        grid-area: lockup;
+        min-width: 0;
+        overflow: hidden;
     }
 
-    .sv-logo {
-        height: 52px;
+    .sv-wordmark,
+    .hybrid-mark {
+        grid-area: auto;
+    }
+}
+
+@media (min-width: 768px) {
+    .header-inner {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+            "logo wordmark fimby"
+            "logo tagline fimby";
+        padding: 14px 24px;
+        column-gap: 12px;
+        row-gap: 2px;
     }
 
     .sv-wordmark {
+        grid-area: wordmark;
         font-size: 1rem;
+        letter-spacing: 0.08em;
+        align-self: end;
+    }
+
+    .hybrid-mark {
+        grid-area: fimby;
+        align-self: start;
+        margin: 4px 0 0;
+        font-size: 0.8125rem;
     }
 
     .header-tagline {
         font-size: 0.8125rem;
+    }
+
+    .sv-logo {
+        height: 52px;
     }
 }

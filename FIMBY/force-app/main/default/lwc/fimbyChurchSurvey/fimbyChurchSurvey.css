@@ -351,14 +351,16 @@ p {
 
 .store-badges img {
     display: block;
-    height: 32px;
+    height: 28px;
     width: auto;
+    max-width: 42vw;
     opacity: 0.62;
     pointer-events: none;
 }
 
 .fimby-info-footer .nav-btn {
     flex-shrink: 0;
+    padding: 8px 14px;
 }
 
 @media (min-width: 640px) {
