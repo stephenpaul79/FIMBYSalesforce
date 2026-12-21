@@ -1,13 +1,13 @@
 :host {
     display: block;
     color-scheme: light;
-    background-color: #f5e5d6;
+    background-color: #F0EBE3;
 }
 
 .survey-shell {
     display: flex;
     flex-direction: column;
-    background-color: #f5e5d6;
+    background-color: #F0EBE3;
 }
 
 .survey-main {
