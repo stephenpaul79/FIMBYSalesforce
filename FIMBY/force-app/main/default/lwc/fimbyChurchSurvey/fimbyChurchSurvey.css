@@ -284,12 +284,18 @@ p {
     margin: 0 0 12px;
 }
 
-.fimby-explain {
+.choice .fimby-explain {
     display: inline;
+    appearance: none;
+    -webkit-appearance: none;
     margin: 0;
     padding: 0;
     border: 0;
     background: none;
+    min-height: 0;
+    height: auto;
+    line-height: inherit;
+    vertical-align: baseline;
     color: var(--fimby-brand-teal, #3a7d8c);
     font: inherit;
     font-weight: 600;
@@ -315,7 +321,11 @@ p {
 }
 
 .fimby-info-modal p {
-    margin: 0;
+    margin: 0 0 10px;
+}
+
+.fimby-info-modal p:last-of-type {
+    margin-bottom: 0;
 }
 
 @media (min-width: 640px) {

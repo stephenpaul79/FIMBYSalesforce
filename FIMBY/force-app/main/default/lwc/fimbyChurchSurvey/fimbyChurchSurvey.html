@@ -135,19 +135,7 @@
                                     </label>
                                     <label class="choice">
                                         <input type="checkbox" data-field="wantsFimbyInfo" checked={wantsFimbyInfo} onchange={handleCheckbox} />
-                                        <span>
-                                            Curious about
-                                            <button
-                                                type="button"
-                                                class="fimby-explain"
-                                                aria-haspopup="dialog"
-                                                aria-expanded={fimbyInfoOpen}
-                                                onclick={handleFimbyExplain}
-                                                onmouseenter={handleFimbyExplain}
-                                            >
-                                                FIMBY.com
-                                            </button>
-                                        </span>
+                                        <span>Curious about <button type="button" class="fimby-explain" aria-haspopup="dialog" aria-expanded={fimbyInfoOpen} onclick={handleFimbyExplain} onmouseenter={handleFimbyExplain}>FIMBY.com</button></span>
                                     </label>
                                 </div>
                             </fieldset>
@@ -219,7 +207,8 @@
                 >
                     <img class="fimby-info-image" src={fimbyFeatureUrl} alt="Neighbours sharing everyday help in a FIMBY neighbourhood" />
                     <h2 id="fimby-info-title">What is FIMBY.com?</h2>
-                    <p>FIMBY.com is a neighbourhood tool for everyday help: asking, offering, lending, and staying in touch with the people nearby.</p>
+                    <p>FIMBY.com is an experiment in neighbouring, created by a member of the Strathcona Vineyard congregation.</p>
+                    <p>It is a hyper-local neighbourhood tool for everyday help: asking, offering, lending, and staying in touch with the people nearby, both inside and outside the church.</p>
                     <div class="form-navigation modal-nav">
                         <span></span>
                         <button class="nav-btn nav-next fimby-info-close" type="button" onclick={handleFimbyInfoClose}>Close</button>
