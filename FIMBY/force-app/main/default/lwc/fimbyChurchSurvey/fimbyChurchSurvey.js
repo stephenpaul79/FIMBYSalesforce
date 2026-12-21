@@ -411,6 +411,7 @@ export default class FimbyChurchSurvey extends LightningElement {
                 this._fimbyInfoNeedsFocus = false;
             }
         }
+        this.template.host.classList.toggle('modal-open', this.modalOpen || this.fimbyInfoOpen);
     }
 
     _lockLightMode() {
@@ -450,6 +451,7 @@ export default class FimbyChurchSurvey extends LightningElement {
             this.stepIndex = this._adjacentStepIndex(-1);
             this.errorMessage = '';
             this._outcomeNeedsFill = this.isTextStep;
+            this._scrollToTop();
         }
     }
 
@@ -461,6 +463,25 @@ export default class FimbyChurchSurvey extends LightningElement {
             this.stepIndex = this._adjacentStepIndex(1);
             this.errorMessage = '';
             this._outcomeNeedsFill = this.isTextStep;
+            this._scrollToTop();
+        }
+    }
+
+    _scrollToTop() {
+        try {
+            window.scrollTo(0, 0);
+            if (document.documentElement) {
+                document.documentElement.scrollTop = 0;
+            }
+            if (document.body) {
+                document.body.scrollTop = 0;
+            }
+            const main = document.querySelector('main');
+            if (main) {
+                main.scrollTop = 0;
+            }
+        } catch {
+            // Scroll reset is best-effort on the guest page.
         }
     }
 

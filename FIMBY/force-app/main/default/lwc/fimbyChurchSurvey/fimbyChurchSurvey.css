@@ -4,6 +4,11 @@
     background-color: #F0EBE3;
 }
 
+:host(.modal-open) {
+    position: relative;
+    z-index: 100010;
+}
+
 .survey-shell {
     display: flex;
     flex-direction: column;
@@ -373,6 +378,16 @@ p {
 @media (max-width: 480px) {
     .note-backdrop {
         align-items: flex-end;
+    }
+
+    .fimby-info-backdrop {
+        align-items: flex-start;
+        padding-top: 12px;
+    }
+
+    .fimby-info-modal {
+        max-height: calc(100dvh - 24px);
+        overflow: auto;
     }
 }
 
