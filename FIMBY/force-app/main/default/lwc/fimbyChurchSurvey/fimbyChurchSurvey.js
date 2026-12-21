@@ -363,6 +363,13 @@ export default class FimbyChurchSurvey extends LightningElement {
 
     connectedCallback() {
         this._lockLightMode();
+        this._onWindowKeydown = (event) => {
+            if (event.key === 'Escape' && this.fimbyInfoOpen) {
+                event.preventDefault();
+                this._closeFimbyInfo();
+            }
+        };
+        window.addEventListener('keydown', this._onWindowKeydown);
         const params = new URLSearchParams(window.location.search);
         this._token = params.get('t') || '';
         if (params.get('unsub') === '1') {
@@ -370,6 +377,12 @@ export default class FimbyChurchSurvey extends LightningElement {
             return;
         }
         this._loadContext();
+    }
+
+    disconnectedCallback() {
+        if (this._onWindowKeydown) {
+            window.removeEventListener('keydown', this._onWindowKeydown);
+        }
     }
 
     renderedCallback() {
