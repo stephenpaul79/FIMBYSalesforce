@@ -147,8 +147,6 @@ const STEPS = [
 ];
 
 const QUESTION_COUNT = 8;
-const THEME_STYLE_ID = 'fimby-survey-theme-chrome';
-let themeChromeStyleReady = false;
 
 export default class FimbyChurchSurvey extends LightningElement {
     @track mode = 'loading';
@@ -349,7 +347,6 @@ export default class FimbyChurchSurvey extends LightningElement {
 
     connectedCallback() {
         this._lockLightMode();
-        this._hideThemeChrome();
         const params = new URLSearchParams(window.location.search);
         this._token = params.get('t') || '';
         if (params.get('unsub') === '1') {
@@ -357,10 +354,6 @@ export default class FimbyChurchSurvey extends LightningElement {
             return;
         }
         this._loadContext();
-    }
-
-    disconnectedCallback() {
-        this._restoreThemeChrome();
     }
 
     renderedCallback() {
@@ -379,32 +372,6 @@ export default class FimbyChurchSurvey extends LightningElement {
             document.documentElement.style.colorScheme = 'light';
         } catch {
             // Light lock is best-effort on the guest page.
-        }
-    }
-
-    _hideThemeChrome() {
-        try {
-            document.documentElement.classList.add('fimby-survey-chrome');
-            document.body.classList.add('fimby-survey-chrome');
-            if (!themeChromeStyleReady) {
-                const style = document.createElement('style');
-                style.id = THEME_STYLE_ID;
-                style.textContent =
-                    'html.fimby-survey-chrome { color-scheme: light; } body.fimby-survey-chrome .site-header, body.fimby-survey-chrome .site-footer, body.fimby-survey-chrome .community_byo-scoped-header-and-footer__header-content, body.fimby-survey-chrome .community_byo-scoped-header-and-footer__footer-content { display: none !important; } body.fimby-survey-chrome .comm-section-container, body.fimby-survey-chrome .columns-content, body.fimby-survey-chrome .column-content { padding: 0 !important; margin: 0 !important; min-height: 0 !important; }';
-                document.head.appendChild(style);
-                themeChromeStyleReady = true;
-            }
-        } catch {
-            // Theme chrome hide is best-effort on the guest page.
-        }
-    }
-
-    _restoreThemeChrome() {
-        try {
-            document.documentElement.classList.remove('fimby-survey-chrome');
-            document.body.classList.remove('fimby-survey-chrome');
-        } catch {
-            // Ignore restore failures on navigation.
         }
     }
 
