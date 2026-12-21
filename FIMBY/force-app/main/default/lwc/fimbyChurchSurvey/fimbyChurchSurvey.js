@@ -348,6 +348,7 @@ export default class FimbyChurchSurvey extends LightningElement {
     }
 
     connectedCallback() {
+        this._lockLightMode();
         this._hideThemeChrome();
         const params = new URLSearchParams(window.location.search);
         this._token = params.get('t') || '';
@@ -372,6 +373,15 @@ export default class FimbyChurchSurvey extends LightningElement {
         }
     }
 
+    _lockLightMode() {
+        try {
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.documentElement.style.colorScheme = 'light';
+        } catch {
+            // Light lock is best-effort on the guest page.
+        }
+    }
+
     _hideThemeChrome() {
         try {
             document.documentElement.classList.add('fimby-survey-chrome');
@@ -380,7 +390,7 @@ export default class FimbyChurchSurvey extends LightningElement {
                 const style = document.createElement('style');
                 style.id = THEME_STYLE_ID;
                 style.textContent =
-                    'html.fimby-survey-chrome, body.fimby-survey-chrome { overflow: hidden !important; height: 100%; } body.fimby-survey-chrome .site-header, body.fimby-survey-chrome .site-footer, body.fimby-survey-chrome .community_byo-scoped-header-and-footer__header-content, body.fimby-survey-chrome .community_byo-scoped-header-and-footer__footer-content { display: none !important; } body.fimby-survey-chrome .comm-section-container, body.fimby-survey-chrome .columns-content, body.fimby-survey-chrome .column-content { padding: 0 !important; margin: 0 !important; min-height: 0 !important; }';
+                    'html.fimby-survey-chrome { color-scheme: light; } body.fimby-survey-chrome .site-header, body.fimby-survey-chrome .site-footer, body.fimby-survey-chrome .community_byo-scoped-header-and-footer__header-content, body.fimby-survey-chrome .community_byo-scoped-header-and-footer__footer-content { display: none !important; } body.fimby-survey-chrome .comm-section-container, body.fimby-survey-chrome .columns-content, body.fimby-survey-chrome .column-content { padding: 0 !important; margin: 0 !important; min-height: 0 !important; }';
                 document.head.appendChild(style);
                 themeChromeStyleReady = true;
             }

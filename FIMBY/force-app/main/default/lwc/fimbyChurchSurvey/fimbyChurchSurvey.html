@@ -1,7 +1,5 @@
 <template>
     <div class="survey-shell">
-        <c-fimby-survey-header></c-fimby-survey-header>
-
         <main class="survey-main">
             <template lwc:if={showLoading}>
                 <p class="muted loading-copy">One moment…</p>
@@ -170,8 +168,6 @@
                 </section>
             </template>
         </main>
-
-        <c-fimby-survey-footer></c-fimby-survey-footer>
 
         <template lwc:if={modalOpen}>
             <div class="note-backdrop" onclick={handleModalBackdrop} onkeydown={handleModalKeydown}>
