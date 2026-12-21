@@ -344,20 +344,20 @@ p {
 
 .store-badges {
     display: flex;
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     flex-wrap: nowrap;
     align-items: center;
-    gap: 6px;
+    justify-content: flex-start;
+    gap: 8px;
     min-width: 0;
 }
 
 .store-badges img {
     display: block;
-    flex: 1 1 0;
+    flex: 0 1 auto;
     min-width: 0;
     width: auto;
-    max-width: calc(50% - 3px);
-    height: auto;
+    height: 28px;
     max-height: 28px;
     object-fit: contain;
     opacity: 0.62;
