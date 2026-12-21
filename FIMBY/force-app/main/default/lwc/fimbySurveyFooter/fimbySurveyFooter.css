@@ -5,7 +5,7 @@
 
 .survey-footer {
     background-color: #333326;
-    color: #f5e5d6;
+    color: #D9CEBC;
 }
 
 .footer-inner {
@@ -27,12 +27,25 @@
     line-height: 1.45;
 }
 
+.footer-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sv-logo {
+    display: block;
+    height: 28px;
+    width: auto;
+    flex-shrink: 0;
+}
+
 .survey-footer a {
-    color: #f5e5d6;
+    color: #D9CEBC;
 }
 
 .survey-footer a:focus-visible {
-    outline: 2px solid #f5e5d6;
+    outline: 2px solid #D9CEBC;
     outline-offset: 3px;
 }
 

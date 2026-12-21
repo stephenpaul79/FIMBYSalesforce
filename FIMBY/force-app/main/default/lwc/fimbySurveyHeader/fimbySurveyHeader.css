@@ -5,7 +5,7 @@
 
 .survey-header {
     background-color: #333326;
-    color: #f5e5d6;
+    color: #D9CEBC;
 }
 
 .header-inner {
@@ -22,12 +22,20 @@
 .sv-brand {
     display: flex;
     align-items: center;
+    gap: 10px;
     min-height: 44px;
+    text-decoration: none;
+}
+
+.sv-logo {
+    display: block;
+    height: 36px;
+    width: auto;
 }
 
 .sv-wordmark {
     display: block;
-    color: #f5e5d6;
+    color: #D9CEBC;
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -39,7 +47,7 @@
     margin: 0;
     font-size: 0.8125rem;
     letter-spacing: 0.04em;
-    color: #f5e5d6;
+    color: #D9CEBC;
 }
 
 .hybrid-with {
@@ -48,20 +56,24 @@
 }
 
 .hybrid-mark a {
-    color: #f5e5d6;
+    color: #D9CEBC;
     text-decoration: none;
     font-weight: 600;
 }
 
 .hybrid-mark a:focus-visible,
 .sv-brand:focus-visible {
-    outline: 2px solid #f5e5d6;
+    outline: 2px solid #D9CEBC;
     outline-offset: 3px;
 }
 
 @media (min-width: 768px) {
     .header-inner {
         padding: 14px 24px;
+    }
+
+    .sv-logo {
+        height: 42px;
     }
 
     .sv-wordmark {

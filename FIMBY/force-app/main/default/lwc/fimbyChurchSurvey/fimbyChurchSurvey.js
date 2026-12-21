@@ -184,6 +184,7 @@ export default class FimbyChurchSurvey extends LightningElement {
     _token = '';
     _modalTrigger = null;
     _modalNeedsFocus = false;
+    _outcomeNeedsFill = false;
 
     get showLoading() {
         return this.mode === 'loading';
@@ -360,8 +361,16 @@ export default class FimbyChurchSurvey extends LightningElement {
         if (this.modalOpen && this._modalNeedsFocus) {
             const field = this.template.querySelector('.note-modal textarea');
             if (field) {
+                field.value = this.modalDraft || '';
                 field.focus();
                 this._modalNeedsFocus = false;
+            }
+        }
+        if (this.isTextStep && this._outcomeNeedsFill) {
+            const outcome = this.template.querySelector('#outcome');
+            if (outcome) {
+                outcome.value = this.approachesOutcome || '';
+                this._outcomeNeedsFill = false;
             }
         }
     }
@@ -402,6 +411,7 @@ export default class FimbyChurchSurvey extends LightningElement {
         if (this.stepIndex > 0) {
             this.stepIndex -= 1;
             this.errorMessage = '';
+            this._outcomeNeedsFill = this.isTextStep;
         }
     }
 
@@ -409,6 +419,7 @@ export default class FimbyChurchSurvey extends LightningElement {
         if (this.stepIndex < STEPS.length - 1) {
             this.stepIndex += 1;
             this.errorMessage = '';
+            this._outcomeNeedsFill = this.isTextStep;
         }
     }
 
@@ -478,8 +489,10 @@ export default class FimbyChurchSurvey extends LightningElement {
     }
 
     handleModalSave() {
+        const fieldEl = this.template.querySelector('.note-modal textarea');
+        const draft = fieldEl ? fieldEl.value : this.modalDraft;
         if (this.modalField) {
-            this[this.modalField] = (this.modalDraft || '').trim();
+            this[this.modalField] = (draft || '').trim();
         }
         this._closeNoteModal();
     }

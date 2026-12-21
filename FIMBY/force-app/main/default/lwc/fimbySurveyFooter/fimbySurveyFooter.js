@@ -1,6 +1,9 @@
 import { LightningElement } from 'lwc';
+import SV_DOVE from '@salesforce/resourceUrl/SV_Dove';
 
 export default class FimbySurveyFooter extends LightningElement {
+    logoUrl = SV_DOVE;
+
     connectedCallback() {
         try {
             document.documentElement.setAttribute('data-theme', 'light');
