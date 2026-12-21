@@ -236,6 +236,16 @@ p {
     border-color: var(--fimby-btn-primary-bg, #3a7d8c);
 }
 
+.nav-next lightning-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+    --lwc-colorTextIconDefault: #ffffff;
+}
+
+.nav-back lightning-icon {
+    --slds-c-icon-color-foreground-default: var(--fimby-text-secondary, #6b6b6b);
+    --lwc-colorTextIconDefault: var(--fimby-text-secondary, #6b6b6b);
+}
+
 .nav-next:disabled {
     opacity: 0.5;
     cursor: not-allowed;
