@@ -50,7 +50,7 @@ Thanks for your time, and for whatever you're willing to share. Glad we're in th
 Stephen Rathjen
 DTES Vancouver · Strathcona Vineyard
 
-PS: I've been building FIMBY (https://fimby.com), a neighbour-connecting tool, mostly with our church in mind. Your answers help us listen well here, and help me understand whether that's our story alone or something other congregations might find useful.
+PS: I've been building a neighbour-connecting tool called FIMBY (https://fimby.com), Family in My Backyard, to meet a need in our community. Your answers would help us discern whether FIMBY could be helpful to others, or stay close to home.
 
 ---
 
