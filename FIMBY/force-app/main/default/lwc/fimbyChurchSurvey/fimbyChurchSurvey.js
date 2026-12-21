@@ -225,26 +225,36 @@ export default class FimbyChurchSurvey extends LightningElement {
     get showProgress() {
         return this.stepIndex > 0;
     }
+    get skipOutcomeStep() {
+        return (this.approachesTried || []).includes('Not yet');
+    }
+    get visibleQuestionCount() {
+        return this.skipOutcomeStep ? QUESTION_COUNT - 1 : QUESTION_COUNT;
+    }
     get questionNumber() {
         if (this.stepIndex <= 0) {
             return 0;
         }
-        if (this.stepIndex <= QUESTION_COUNT) {
-            return this.stepIndex;
+        let number = this.stepIndex;
+        if (this.skipOutcomeStep && this.stepIndex > 7) {
+            number -= 1;
         }
-        return QUESTION_COUNT;
+        if (number > this.visibleQuestionCount) {
+            return this.visibleQuestionCount;
+        }
+        return number;
     }
     get progressLabel() {
         if (this.isOptin) {
             return 'Last step';
         }
-        return `Question ${this.questionNumber} of ${QUESTION_COUNT}`;
+        return `Question ${this.questionNumber} of ${this.visibleQuestionCount}`;
     }
     get progressValue() {
         if (this.isOptin) {
             return 100;
         }
-        return Math.round((this.questionNumber / QUESTION_COUNT) * 100);
+        return Math.round((this.questionNumber / this.visibleQuestionCount) * 100);
     }
     get progressStyle() {
         return `width: ${this.progressValue}%`;
@@ -409,7 +419,7 @@ export default class FimbyChurchSurvey extends LightningElement {
 
     handleBack() {
         if (this.stepIndex > 0) {
-            this.stepIndex -= 1;
+            this.stepIndex = this._adjacentStepIndex(-1);
             this.errorMessage = '';
             this._outcomeNeedsFill = this.isTextStep;
         }
@@ -417,10 +427,22 @@ export default class FimbyChurchSurvey extends LightningElement {
 
     handleNext() {
         if (this.stepIndex < STEPS.length - 1) {
-            this.stepIndex += 1;
+            if (this.currentStep.field === 'approachesTried' && this.skipOutcomeStep) {
+                this.approachesOutcome = '';
+            }
+            this.stepIndex = this._adjacentStepIndex(1);
             this.errorMessage = '';
             this._outcomeNeedsFill = this.isTextStep;
         }
+    }
+
+    _adjacentStepIndex(direction) {
+        let next = this.stepIndex + direction;
+        const step = STEPS[next];
+        if (step && step.kind === 'text' && this.skipOutcomeStep) {
+            next += direction;
+        }
+        return next;
     }
 
     handleSingle(event) {
@@ -455,6 +477,9 @@ export default class FimbyChurchSurvey extends LightningElement {
             next = next.filter((item) => item !== value);
         }
         this[field] = next;
+        if (field === 'approachesTried' && next.includes('Not yet')) {
+            this.approachesOutcome = '';
+        }
         const otherField = OTHER_FIELD[field];
         if (otherField && !next.includes('Other')) {
             this[otherField] = '';
