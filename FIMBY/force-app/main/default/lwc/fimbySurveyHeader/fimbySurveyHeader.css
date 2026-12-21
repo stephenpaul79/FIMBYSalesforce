@@ -67,6 +67,16 @@
     outline-offset: 3px;
 }
 
+.header-tagline {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 16px 12px;
+    box-sizing: border-box;
+    color: #D9CEBC;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
 @media (min-width: 768px) {
     .header-inner {
         padding: 14px 24px;
@@ -78,5 +88,10 @@
 
     .sv-wordmark {
         font-size: 1rem;
+    }
+
+    .header-tagline {
+        padding: 0 24px 14px;
+        font-size: 0.875rem;
     }
 }

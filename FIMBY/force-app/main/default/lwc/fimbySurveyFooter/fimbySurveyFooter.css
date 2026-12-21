@@ -56,6 +56,16 @@
     outline-offset: 3px;
 }
 
+@media (max-width: 767px) {
+    :host {
+        display: none;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: transparent;
+    }
+}
+
 @media (min-width: 768px) {
     .footer-inner {
         padding: 16px 24px 18px;

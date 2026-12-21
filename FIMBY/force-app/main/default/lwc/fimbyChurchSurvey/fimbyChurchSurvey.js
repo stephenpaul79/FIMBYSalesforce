@@ -3,6 +3,7 @@ import getSurveyContext from '@salesforce/apex/FimbyChurchSurveyController.getSu
 import submitSurvey from '@salesforce/apex/FimbyChurchSurveyController.submitSurvey';
 import unsubscribe from '@salesforce/apex/FimbyChurchSurveyController.unsubscribe';
 import FIMBY_PLAY_FEATURE from '@salesforce/resourceUrl/FIMBY_Play_Feature';
+import ICONS from '@salesforce/resourceUrl/Icons';
 
 const FAMILIARITY = [
     'By name and by story',
@@ -164,6 +165,8 @@ export default class FimbyChurchSurvey extends LightningElement {
     @track modalMax = 255;
     @track fimbyInfoOpen = false;
     fimbyFeatureUrl = FIMBY_PLAY_FEATURE;
+    appStoreBadgeUrl = `${ICONS}/app-store-badge.png`;
+    googlePlayBadgeUrl = `${ICONS}/google-play-badge.png`;
 
     @track neighbourFamiliarity = '';
     @track neighbourFamiliarityNote = '';
