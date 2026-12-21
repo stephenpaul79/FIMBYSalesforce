@@ -282,7 +282,7 @@ export default class FimbyChurchSurvey extends LightningElement {
     }
     get optionsClass() {
         const count = (this.currentStep.options || []).length;
-        return count >= 6 ? 'choice-grid choice-grid--two' : 'choice-grid';
+        return count >= 4 ? 'choice-grid choice-grid--two' : 'choice-grid';
     }
     get noteSummary() {
         const step = this.currentStep;
@@ -379,7 +379,7 @@ export default class FimbyChurchSurvey extends LightningElement {
                 const style = document.createElement('style');
                 style.id = THEME_STYLE_ID;
                 style.textContent =
-                    'body.fimby-survey-chrome .site-header, body.fimby-survey-chrome .site-footer { display: none !important; }';
+                    'body.fimby-survey-chrome .site-header, body.fimby-survey-chrome .site-footer, body.fimby-survey-chrome .community_byo-scoped-header-and-footer__header-content, body.fimby-survey-chrome .community_byo-scoped-header-and-footer__footer-content { display: none !important; } body.fimby-survey-chrome, body.fimby-survey-chrome html { overflow: hidden; }';
                 document.head.appendChild(style);
                 themeChromeStyleReady = true;
             }

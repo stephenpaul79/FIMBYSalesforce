@@ -26,9 +26,12 @@
 
 .sv-wordmark {
     display: block;
-    height: 36px;
-    width: auto;
-    filter: brightness(0) invert(0.92);
+    color: #f5e5d6;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
 }
 
 .hybrid-mark {
@@ -61,6 +64,6 @@
     }
 
     .sv-wordmark {
-        height: 42px;
+        font-size: 1rem;
     }
 }
