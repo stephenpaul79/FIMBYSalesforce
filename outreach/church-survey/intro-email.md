@@ -22,7 +22,7 @@
 |-------|--------|
 | `{!Lead.FirstName}` | Lead first name (or salutation) |
 | `{!Lead.Personalization_Hook__c}` | Import from CSV hook column |
-| `{!Lead.Survey_URL__c}` | Formula: `https://our.fimby.com/church-survey?t=` + token |
+| `{!Lead.Survey_URL__c}` | Formula: `https://our.fimby.com/neighbour-survey?t=` + token |
 | `{!Lead.Survey_Unsubscribe_URL__c}` | Same base + `?t=` + token + `&unsub=1` |
 
 ## Email body (plain text for SF template)

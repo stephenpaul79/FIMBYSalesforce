@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Survey_Unsubscribe_URL__c</fullName>
     <externalId>false</externalId>
-    <formula>IF(ISBLANK(Survey_Token__c), "", "https://our.fimby.com/church-survey?t=" &amp; Survey_Token__c &amp; "&amp;unsub=1")</formula>
+    <formula>IF(ISBLANK(Survey_Token__c), "", "https://our.fimby.com/neighbour-survey?t=" &amp; Survey_Token__c &amp; "&amp;unsub=1")</formula>
     <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
     <label>Survey Unsubscribe URL</label>
     <required>false</required>

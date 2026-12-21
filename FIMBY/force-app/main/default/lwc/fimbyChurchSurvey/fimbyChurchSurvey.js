@@ -71,6 +71,85 @@ const EXCLUSIVE = {
     approachesTried: 'Not yet'
 };
 
+const OTHER_FIELD = {
+    howWordReaches: 'howWordReachesOther',
+    everydayLifeBarriers: 'everydayLifeBarriersOther',
+    howPeopleFindWayIn: 'howPeopleFindWayInOther',
+    stayingBarriers: 'stayingBarriersOther',
+    approachesTried: 'approachesTriedOther',
+    lookingForNewWays: 'lookingForNewWaysOther',
+    neighbourFamiliarity: 'neighbourFamiliarityNote'
+};
+
+const STEPS = [
+    { id: 'intro', kind: 'intro' },
+    {
+        id: 'q1',
+        kind: 'single',
+        field: 'neighbourFamiliarity',
+        prompt: 'How well do you think most of your people know the neighbours on their street or in their building?',
+        options: FAMILIARITY,
+        noteTrigger: 'It varies a lot',
+        noteLabel: 'Optional note'
+    },
+    {
+        id: 'q2',
+        kind: 'multi',
+        field: 'howWordReaches',
+        prompt: 'When one of your people and a neighbour share something (a meal, a ride, a borrowed tool), how does word of it usually reach you?',
+        options: HOW_WORD
+    },
+    {
+        id: 'q3',
+        kind: 'multi',
+        field: 'everydayLifeBarriers',
+        prompt: 'What gets in the way of your people and their neighbours sharing everyday life more often (borrowing, lending, asking, offering)?',
+        options: BARRIERS
+    },
+    {
+        id: 'q4',
+        kind: 'multi',
+        field: 'howPeopleFindWayIn',
+        prompt: 'When people outside your church find their way in, what usually starts it?',
+        options: FIND_WAY
+    },
+    {
+        id: 'q5',
+        kind: 'multi',
+        field: 'stayingBarriers',
+        prompt: 'Once someone starts coming, what most often makes it hard for them to stay?',
+        options: STAYING
+    },
+    {
+        id: 'q6a',
+        kind: 'multi',
+        field: 'approachesTried',
+        prompt: 'Have you tried anything to encourage relationships between your people and their neighbours?',
+        options: APPROACHES
+    },
+    {
+        id: 'q6b',
+        kind: 'text',
+        field: 'approachesOutcome',
+        prompt: 'How did it go? What worked, and what didn\'t?',
+        optional: true
+    },
+    {
+        id: 'q7',
+        kind: 'single',
+        field: 'lookingForNewWays',
+        prompt: 'Are you looking for new ways to encourage relationships between your people and their neighbours?',
+        options: LOOKING,
+        noteTrigger: 'Other',
+        noteLabel: 'Other'
+    },
+    { id: 'optin', kind: 'optin' }
+];
+
+const QUESTION_COUNT = 8;
+const THEME_STYLE_ID = 'fimby-survey-theme-chrome';
+let themeChromeStyleReady = false;
+
 export default class FimbyChurchSurvey extends LightningElement {
     @track mode = 'loading';
     @track errorMessage = '';
@@ -78,6 +157,12 @@ export default class FimbyChurchSurvey extends LightningElement {
     @track churchName = '';
     @track anonymous = true;
     @track submitting = false;
+    @track stepIndex = 0;
+    @track modalOpen = false;
+    @track modalField = '';
+    @track modalLabel = '';
+    @track modalDraft = '';
+    @track modalMax = 255;
 
     @track neighbourFamiliarity = '';
     @track neighbourFamiliarityNote = '';
@@ -99,45 +184,8 @@ export default class FimbyChurchSurvey extends LightningElement {
     @track wantsResults = false;
 
     _token = '';
-
-    _multiOptions(list, field) {
-        const selected = this[field] || [];
-        return list.map((label) => ({
-            label,
-            value: label,
-            checked: selected.includes(label)
-        }));
-    }
-
-    get familiarityOptions() {
-        return FAMILIARITY.map((label) => ({
-            label,
-            value: label,
-            checked: this.neighbourFamiliarity === label
-        }));
-    }
-    get howWordOptions() {
-        return this._multiOptions(HOW_WORD, 'howWordReaches');
-    }
-    get barrierOptions() {
-        return this._multiOptions(BARRIERS, 'everydayLifeBarriers');
-    }
-    get findWayOptions() {
-        return this._multiOptions(FIND_WAY, 'howPeopleFindWayIn');
-    }
-    get stayingOptions() {
-        return this._multiOptions(STAYING, 'stayingBarriers');
-    }
-    get approachesOptions() {
-        return this._multiOptions(APPROACHES, 'approachesTried');
-    }
-    get lookingOptions() {
-        return LOOKING.map((label) => ({
-            label,
-            value: label,
-            checked: this.lookingForNewWays === label
-        }));
-    }
+    _modalTrigger = null;
+    _modalNeedsFocus = false;
 
     get showLoading() {
         return this.mode === 'loading';
@@ -151,29 +199,56 @@ export default class FimbyChurchSurvey extends LightningElement {
     get showUnsub() {
         return this.mode === 'unsub';
     }
-    get showVariesNote() {
-        return this.neighbourFamiliarity === 'It varies a lot';
+    get currentStep() {
+        return STEPS[this.stepIndex] || STEPS[0];
     }
-    get showHowWordOther() {
-        return this.howWordReaches.includes('Other');
+    get isIntro() {
+        return this.currentStep.kind === 'intro';
     }
-    get showBarriersOther() {
-        return this.everydayLifeBarriers.includes('Other');
+    get isSingleStep() {
+        return this.currentStep.kind === 'single';
     }
-    get showFindWayOther() {
-        return this.howPeopleFindWayIn.includes('Other');
+    get isMultiStep() {
+        return this.currentStep.kind === 'multi';
     }
-    get showStayingOther() {
-        return this.stayingBarriers.includes('Other');
+    get isTextStep() {
+        return this.currentStep.kind === 'text';
     }
-    get showApproachesOther() {
-        return this.approachesTried.includes('Other');
+    get isOptin() {
+        return this.currentStep.kind === 'optin';
     }
-    get showLookingOther() {
-        return this.lookingForNewWays === 'Other';
+    get isLastStep() {
+        return this.stepIndex === STEPS.length - 1;
     }
-    get outcomeCount() {
-        return (this.approachesOutcome || '').length;
+    get showBack() {
+        return this.stepIndex > 0;
+    }
+    get showProgress() {
+        return this.stepIndex > 0;
+    }
+    get questionNumber() {
+        if (this.stepIndex <= 0) {
+            return 0;
+        }
+        if (this.stepIndex <= QUESTION_COUNT) {
+            return this.stepIndex;
+        }
+        return QUESTION_COUNT;
+    }
+    get progressLabel() {
+        if (this.isOptin) {
+            return 'Last step';
+        }
+        return `Question ${this.questionNumber} of ${QUESTION_COUNT}`;
+    }
+    get progressValue() {
+        if (this.isOptin) {
+            return 100;
+        }
+        return Math.round((this.questionNumber / QUESTION_COUNT) * 100);
+    }
+    get progressStyle() {
+        return `width: ${this.progressValue}%`;
     }
     get greeting() {
         if (this.anonymous) {
@@ -183,11 +258,97 @@ export default class FimbyChurchSurvey extends LightningElement {
         const church = this.churchName || 'your church';
         return `Hi ${name}, thanks for sharing a bit about ${church} and its neighbours.`;
     }
+    get currentPrompt() {
+        return this.currentStep.prompt || '';
+    }
+    get choiceOptions() {
+        const step = this.currentStep;
+        if (!step.options) {
+            return [];
+        }
+        if (step.kind === 'single') {
+            return step.options.map((label) => ({
+                label,
+                value: label,
+                checked: this[step.field] === label
+            }));
+        }
+        const selected = this[step.field] || [];
+        return step.options.map((label) => ({
+            label,
+            value: label,
+            checked: selected.includes(label)
+        }));
+    }
+    get optionsClass() {
+        const count = (this.currentStep.options || []).length;
+        return count >= 6 ? 'choice-grid choice-grid--two' : 'choice-grid';
+    }
+    get noteSummary() {
+        const step = this.currentStep;
+        if (!step.noteTrigger) {
+            return '';
+        }
+        const field = OTHER_FIELD[step.field];
+        return field ? this[field] : '';
+    }
+    get showNoteLink() {
+        const step = this.currentStep;
+        if (!step.noteTrigger) {
+            return false;
+        }
+        if (step.kind === 'single') {
+            return this[step.field] === step.noteTrigger;
+        }
+        return (this[step.field] || []).includes('Other');
+    }
+    get noteLinkLabel() {
+        return this.noteSummary ? 'Edit note' : 'Add a note';
+    }
+    get otherSummary() {
+        const field = OTHER_FIELD[this.currentStep.field];
+        if (!field || this.currentStep.noteTrigger) {
+            return '';
+        }
+        return this[field] || '';
+    }
+    get showOtherLink() {
+        return this.currentStep.kind === 'multi' && (this[this.currentStep.field] || []).includes('Other');
+    }
+    get otherLinkLabel() {
+        return this.otherSummary ? 'Edit other' : 'Add other';
+    }
+    get outcomeCount() {
+        return (this.approachesOutcome || '').length;
+    }
+    get outcomeCountClass() {
+        const len = this.outcomeCount;
+        if (len >= 500) {
+            return 'character-count at-limit';
+        }
+        if (len >= 450) {
+            return 'character-count near-limit';
+        }
+        return 'character-count';
+    }
+    get modalCount() {
+        return (this.modalDraft || '').length;
+    }
+    get nextLabel() {
+        if (this.isIntro) {
+            return 'Begin';
+        }
+        return 'Next';
+    }
     get submitDisabled() {
         return this.submitting;
     }
+    get showNext() {
+        return !this.isLastStep;
+    }
 
     connectedCallback() {
+        this._hideThemeChrome();
         const params = new URLSearchParams(window.location.search);
         this._token = params.get('t') || '';
         if (params.get('unsub') === '1') {
@@ -195,6 +356,44 @@ export default class FimbyChurchSurvey extends LightningElement {
             return;
         }
         this._loadContext();
+    }
+
+    disconnectedCallback() {
+        this._restoreThemeChrome();
+    }
+
+    renderedCallback() {
+        if (this.modalOpen && this._modalNeedsFocus) {
+            const field = this.template.querySelector('.note-modal textarea');
+            if (field) {
+                field.focus();
+                this._modalNeedsFocus = false;
+            }
+        }
+    }
+
+    _hideThemeChrome() {
+        try {
+            document.body.classList.add('fimby-survey-chrome');
+            if (!themeChromeStyleReady) {
+                const style = document.createElement('style');
+                style.id = THEME_STYLE_ID;
+                style.textContent =
+                    'body.fimby-survey-chrome .site-header, body.fimby-survey-chrome .site-footer { display: none !important; }';
+                document.head.appendChild(style);
+                themeChromeStyleReady = true;
+            }
+        } catch {
+            // Theme chrome hide is best-effort on the guest page.
+        }
+    }
+
+    _restoreThemeChrome() {
+        try {
+            document.body.classList.remove('fimby-survey-chrome');
+        } catch {
+            // Ignore restore failures on navigation.
+        }
     }
 
     async _loadContext() {
@@ -220,32 +419,36 @@ export default class FimbyChurchSurvey extends LightningElement {
         }
     }
 
-    handleFamiliarity(event) {
-        this.neighbourFamiliarity = event.target.value;
-        if (this.neighbourFamiliarity !== 'It varies a lot') {
-            this.neighbourFamiliarityNote = '';
+    handleBack() {
+        if (this.stepIndex > 0) {
+            this.stepIndex -= 1;
+            this.errorMessage = '';
         }
     }
 
-    handleLooking(event) {
-        this.lookingForNewWays = event.target.value;
-        if (this.lookingForNewWays !== 'Other') {
-            this.lookingForNewWaysOther = '';
+    handleNext() {
+        if (this.stepIndex < STEPS.length - 1) {
+            this.stepIndex += 1;
+            this.errorMessage = '';
         }
     }
 
-    handleText(event) {
-        const field = event.target.dataset.field;
+    handleSingle(event) {
+        const field = this.currentStep.field;
         this[field] = event.target.value;
-    }
-
-    handleCheckbox(event) {
-        const field = event.target.dataset.field;
-        this[field] = event.target.checked;
+        const trigger = this.currentStep.noteTrigger;
+        const noteField = OTHER_FIELD[field];
+        if (trigger && this[field] !== trigger && noteField) {
+            this[noteField] = '';
+            return;
+        }
+        if (trigger && this[field] === trigger) {
+            this._openNoteModal(noteField, this.currentStep.noteLabel || 'Note');
+        }
     }
 
     handleMulti(event) {
-        const field = event.target.dataset.field;
+        const field = this.currentStep.field;
         const value = event.target.value;
         const exclusive = EXCLUSIVE[field];
         let next = [...(this[field] || [])];
@@ -262,20 +465,88 @@ export default class FimbyChurchSurvey extends LightningElement {
             next = next.filter((item) => item !== value);
         }
         this[field] = next;
-        if (field === 'howWordReaches' && !next.includes('Other')) {
-            this.howWordReachesOther = '';
+        const otherField = OTHER_FIELD[field];
+        if (otherField && !next.includes('Other')) {
+            this[otherField] = '';
         }
-        if (field === 'everydayLifeBarriers' && !next.includes('Other')) {
-            this.everydayLifeBarriersOther = '';
+        if (value === 'Other' && event.target.checked) {
+            this._openNoteModal(otherField, 'Other');
         }
-        if (field === 'howPeopleFindWayIn' && !next.includes('Other')) {
-            this.howPeopleFindWayInOther = '';
+    }
+
+    handleOutcome(event) {
+        this.approachesOutcome = event.target.value;
+    }
+
+    handleCheckbox(event) {
+        const field = event.target.dataset.field;
+        this[field] = event.target.checked;
+    }
+
+    handleOpenNote() {
+        const step = this.currentStep;
+        const field = OTHER_FIELD[step.field];
+        this._openNoteModal(field, step.noteLabel || 'Other');
+    }
+
+    handleOpenOther() {
+        const field = OTHER_FIELD[this.currentStep.field];
+        this._openNoteModal(field, 'Other');
+    }
+
+    handleModalInput(event) {
+        this.modalDraft = event.target.value;
+    }
+
+    handleModalSave() {
+        if (this.modalField) {
+            this[this.modalField] = (this.modalDraft || '').trim();
         }
-        if (field === 'stayingBarriers' && !next.includes('Other')) {
-            this.stayingBarriersOther = '';
+        this._closeNoteModal();
+    }
+
+    handleModalCancel() {
+        this._closeNoteModal();
+    }
+
+    handleModalKeydown(event) {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            this._closeNoteModal();
         }
-        if (field === 'approachesTried' && !next.includes('Other')) {
-            this.approachesTriedOther = '';
+    }
+
+    handleModalBackdrop(event) {
+        if (event.target === event.currentTarget) {
+            this._closeNoteModal();
+        }
+    }
+
+    stopModalClick(event) {
+        event.stopPropagation();
+    }
+
+    _openNoteModal(field, label) {
+        if (!field) {
+            return;
+        }
+        this._modalTrigger = this.template.activeElement;
+        this.modalField = field;
+        this.modalLabel = label;
+        this.modalDraft = this[field] || '';
+        this.modalMax = 255;
+        this.modalOpen = true;
+        this._modalNeedsFocus = true;
+    }
+
+    _closeNoteModal() {
+        this.modalOpen = false;
+        this.modalField = '';
+        this.modalDraft = '';
+        const trigger = this._modalTrigger;
+        this._modalTrigger = null;
+        if (trigger && typeof trigger.focus === 'function') {
+            trigger.focus();
         }
     }
 

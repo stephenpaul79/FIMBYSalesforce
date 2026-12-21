@@ -1,0 +1,42 @@
+:host {
+    display: block;
+}
+
+.survey-footer {
+    background-color: #333326;
+    color: #f5e5d6;
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 14px 16px 16px;
+    box-sizing: border-box;
+}
+
+.footer-line,
+.footer-legal {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+}
+
+.survey-footer a {
+    color: #f5e5d6;
+}
+
+.survey-footer a:focus-visible {
+    outline: 2px solid #f5e5d6;
+    outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+    .footer-inner {
+        padding: 16px 24px 18px;
+    }
+}

@@ -1,164 +1,204 @@
 <template>
-    <div class="survey-page">
-        <template lwc:if={showLoading}>
-            <p class="muted">One moment…</p>
-        </template>
+    <div class="survey-shell">
+        <c-fimby-survey-header></c-fimby-survey-header>
 
-        <template lwc:if={showUnsub}>
-            <section class="card" aria-labelledby="unsub-title">
-                <h1 id="unsub-title">You're unsubscribed</h1>
-                <p>We won't email you about this survey again. Thank you for letting us know.</p>
-            </section>
-        </template>
+        <main class="survey-main">
+            <template lwc:if={showLoading}>
+                <p class="muted loading-copy">One moment…</p>
+            </template>
 
-        <template lwc:if={showThanks}>
-            <section class="card" aria-labelledby="thanks-title">
-                <h1 id="thanks-title">Thank you</h1>
-                <p>Your answers help us listen well to how congregations and neighbours share everyday life.</p>
-                <p class="muted">If you asked for a call or a summary, Stephen will be in touch.</p>
-            </section>
-        </template>
+            <template lwc:if={showUnsub}>
+                <section class="card status-card" aria-labelledby="unsub-title">
+                    <h1 id="unsub-title">You're unsubscribed</h1>
+                    <p>We won't email you about this survey again. Thank you for letting us know.</p>
+                </section>
+            </template>
 
-        <template lwc:if={showForm}>
-            <section class="card" aria-labelledby="survey-title">
-                <h1 id="survey-title">Church connection survey</h1>
-                <p class="lead">{greeting}</p>
+            <template lwc:if={showThanks}>
+                <section class="card status-card" aria-labelledby="thanks-title">
+                    <h1 id="thanks-title">Thank you</h1>
+                    <p>Your answers help us listen well to how congregations and neighbours share everyday life.</p>
+                    <p class="muted">If you asked for a call or a summary, Stephen will be in touch.</p>
+                </section>
+            </template>
 
-                <c-fimby-inline-banner variant="error" message={errorMessage}></c-fimby-inline-banner>
+            <template lwc:if={showForm}>
+                <section class="card wizard-card" aria-label="Neighbour survey">
+                    <template lwc:if={showProgress}>
+                        <div class="progress-block">
+                            <p class="progress-label">{progressLabel}</p>
+                            <div
+                                class="progress-track"
+                                role="progressbar"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-valuenow={progressValue}
+                                aria-label={progressLabel}
+                            >
+                                <div class="progress-fill" style={progressStyle}></div>
+                            </div>
+                        </div>
+                    </template>
 
-                <form onsubmit={handleSubmit}>
-                    <fieldset class="q">
-                        <legend>1. How well do you think most of your people know the neighbours on their street or in their building?</legend>
-                        <template for:each={familiarityOptions} for:item="opt">
-                            <label key={opt.value} class="choice">
-                                <input type="radio" name="familiarity" value={opt.value} checked={opt.checked} onchange={handleFamiliarity} />
-                                <span>{opt.label}</span>
-                            </label>
-                        </template>
-                        <template lwc:if={showVariesNote}>
-                            <label class="text-label" for="fam-note">Optional note</label>
-                            <input id="fam-note" class="text-input" type="text" maxlength="255" data-field="neighbourFamiliarityNote" value={neighbourFamiliarityNote} onchange={handleText} />
-                        </template>
-                    </fieldset>
+                    <c-fimby-inline-banner variant="error" message={errorMessage}></c-fimby-inline-banner>
 
-                    <fieldset class="q">
-                        <legend>2. When one of your people and a neighbour share something (a meal, a ride, a borrowed tool), how does word of it usually reach you?</legend>
-                        <template for:each={howWordOptions} for:item="opt">
-                            <label key={opt.value} class="choice">
-                                <input type="checkbox" value={opt.value} data-field="howWordReaches" checked={opt.checked} onchange={handleMulti} />
-                                <span>{opt.label}</span>
-                            </label>
+                    <form class="wizard-form" onsubmit={handleSubmit}>
+                        <template lwc:if={isIntro}>
+                            <h1 id="survey-title">Neighbour survey</h1>
+                            <p class="lead">{greeting}</p>
+                            <p class="muted">A few short questions, one at a time. You can skip anything that does not fit.</p>
                         </template>
-                        <template lwc:if={showHowWordOther}>
-                            <label class="text-label" for="word-other">Other</label>
-                            <input id="word-other" class="text-input" type="text" maxlength="255" data-field="howWordReachesOther" value={howWordReachesOther} onchange={handleText} />
-                        </template>
-                    </fieldset>
 
-                    <fieldset class="q">
-                        <legend>3. What gets in the way of your people and their neighbours sharing everyday life more often (borrowing, lending, asking, offering)?</legend>
-                        <template for:each={barrierOptions} for:item="opt">
-                            <label key={opt.value} class="choice">
-                                <input type="checkbox" value={opt.value} data-field="everydayLifeBarriers" checked={opt.checked} onchange={handleMulti} />
-                                <span>{opt.label}</span>
-                            </label>
+                        <template lwc:if={isSingleStep}>
+                            <fieldset class="q">
+                                <legend id="single-title">{currentPrompt}</legend>
+                                <div class={optionsClass}>
+                                    <template for:each={choiceOptions} for:item="opt">
+                                        <label key={opt.value} class="choice">
+                                            <input
+                                                type="radio"
+                                                name="survey-single"
+                                                value={opt.value}
+                                                checked={opt.checked}
+                                                onchange={handleSingle}
+                                            />
+                                            <span>{opt.label}</span>
+                                        </label>
+                                    </template>
+                                </div>
+                            </fieldset>
                         </template>
-                        <template lwc:if={showBarriersOther}>
-                            <label class="text-label" for="bar-other">Other</label>
-                            <input id="bar-other" class="text-input" type="text" maxlength="255" data-field="everydayLifeBarriersOther" value={everydayLifeBarriersOther} onchange={handleText} />
-                        </template>
-                    </fieldset>
 
-                    <fieldset class="q">
-                        <legend>4. When people outside your church find their way in, what usually starts it?</legend>
-                        <template for:each={findWayOptions} for:item="opt">
-                            <label key={opt.value} class="choice">
-                                <input type="checkbox" value={opt.value} data-field="howPeopleFindWayIn" checked={opt.checked} onchange={handleMulti} />
-                                <span>{opt.label}</span>
-                            </label>
+                        <template lwc:if={isMultiStep}>
+                            <fieldset class="q">
+                                <legend id="multi-title">{currentPrompt}</legend>
+                                <div class={optionsClass}>
+                                    <template for:each={choiceOptions} for:item="opt">
+                                        <label key={opt.value} class="choice">
+                                            <input
+                                                type="checkbox"
+                                                value={opt.value}
+                                                checked={opt.checked}
+                                                onchange={handleMulti}
+                                            />
+                                            <span>{opt.label}</span>
+                                        </label>
+                                    </template>
+                                </div>
+                            </fieldset>
                         </template>
-                        <template lwc:if={showFindWayOther}>
-                            <label class="text-label" for="find-other">Other</label>
-                            <input id="find-other" class="text-input" type="text" maxlength="255" data-field="howPeopleFindWayInOther" value={howPeopleFindWayInOther} onchange={handleText} />
-                        </template>
-                    </fieldset>
 
-                    <fieldset class="q">
-                        <legend>5. Once someone starts coming, what most often makes it hard for them to stay?</legend>
-                        <template for:each={stayingOptions} for:item="opt">
-                            <label key={opt.value} class="choice">
-                                <input type="checkbox" value={opt.value} data-field="stayingBarriers" checked={opt.checked} onchange={handleMulti} />
-                                <span>{opt.label}</span>
-                            </label>
+                        <template lwc:if={showOtherLink}>
+                            <p class="note-row">
+                                <template lwc:if={otherSummary}>
+                                    <span class="note-preview">{otherSummary}</span>
+                                </template>
+                                <button type="button" class="edit-link" onclick={handleOpenOther}>{otherLinkLabel}</button>
+                            </p>
                         </template>
-                        <template lwc:if={showStayingOther}>
-                            <label class="text-label" for="stay-other">Other</label>
-                            <input id="stay-other" class="text-input" type="text" maxlength="255" data-field="stayingBarriersOther" value={stayingBarriersOther} onchange={handleText} />
-                        </template>
-                    </fieldset>
 
-                    <fieldset class="q">
-                        <legend>6a. Have you tried anything to encourage relationships between your people and their neighbours?</legend>
-                        <template for:each={approachesOptions} for:item="opt">
-                            <label key={opt.value} class="choice">
-                                <input type="checkbox" value={opt.value} data-field="approachesTried" checked={opt.checked} onchange={handleMulti} />
-                                <span>{opt.label}</span>
-                            </label>
+                        <template lwc:if={showNoteLink}>
+                            <p class="note-row">
+                                <template lwc:if={noteSummary}>
+                                    <span class="note-preview">{noteSummary}</span>
+                                </template>
+                                <button type="button" class="edit-link" onclick={handleOpenNote}>{noteLinkLabel}</button>
+                            </p>
                         </template>
-                        <template lwc:if={showApproachesOther}>
-                            <label class="text-label" for="app-other">Other</label>
-                            <input id="app-other" class="text-input" type="text" maxlength="255" data-field="approachesTriedOther" value={approachesTriedOther} onchange={handleText} />
+
+                        <template lwc:if={isTextStep}>
+                            <div class="q">
+                                <div class="field-label-row">
+                                    <label id="text-title" class="text-step-label" for="outcome">{currentPrompt} <span class="optional">(optional)</span></label>
+                                    <span class={outcomeCountClass}>{outcomeCount}/500</span>
+                                </div>
+                                <textarea
+                                    id="outcome"
+                                    class="text-area"
+                                    maxlength="500"
+                                    rows="5"
+                                    value={approachesOutcome}
+                                    oninput={handleOutcome}
+                                ></textarea>
+                            </div>
                         </template>
-                    </fieldset>
 
-                    <fieldset class="q">
-                        <legend>
-                            <span class="field-label-row">
-                                <span>6b. How did it go? What worked, and what didn't? (optional)</span>
-                                <span class="character-count">{outcomeCount}/500</span>
-                            </span>
-                        </legend>
-                        <textarea class="text-area" maxlength="500" data-field="approachesOutcome" value={approachesOutcome} onchange={handleText} rows="4"></textarea>
-                    </fieldset>
-
-                    <fieldset class="q">
-                        <legend>7. Are you looking for new ways to encourage relationships between your people and their neighbours?</legend>
-                        <template for:each={lookingOptions} for:item="opt">
-                            <label key={opt.value} class="choice">
-                                <input type="radio" name="looking" value={opt.value} checked={opt.checked} onchange={handleLooking} />
-                                <span>{opt.label}</span>
-                            </label>
+                        <template lwc:if={isOptin}>
+                            <fieldset class="q">
+                                <legend id="optin-title">Anything else, if you want</legend>
+                                <div class="choice-grid">
+                                    <label class="choice">
+                                        <input type="checkbox" data-field="wantsCall" checked={wantsCall} onchange={handleCheckbox} />
+                                        <span>Open to a quick 15-minute call</span>
+                                    </label>
+                                    <label class="choice">
+                                        <input type="checkbox" data-field="wantsFimbyInfo" checked={wantsFimbyInfo} onchange={handleCheckbox} />
+                                        <span>Curious about FIMBY</span>
+                                    </label>
+                                    <label class="choice">
+                                        <input type="checkbox" data-field="wantsResults" checked={wantsResults} onchange={handleCheckbox} />
+                                        <span>Send me what other churches shared</span>
+                                    </label>
+                                </div>
+                            </fieldset>
                         </template>
-                        <template lwc:if={showLookingOther}>
-                            <label class="text-label" for="look-other">Other</label>
-                            <input id="look-other" class="text-input" type="text" maxlength="255" data-field="lookingForNewWaysOther" value={lookingForNewWaysOther} onchange={handleText} />
-                        </template>
-                    </fieldset>
 
-                    <fieldset class="q">
-                        <legend>Optional</legend>
-                        <label class="choice">
-                            <input type="checkbox" data-field="wantsCall" checked={wantsCall} onchange={handleCheckbox} />
-                            <span>Open to a quick 15-minute call</span>
-                        </label>
-                        <label class="choice">
-                            <input type="checkbox" data-field="wantsFimbyInfo" checked={wantsFimbyInfo} onchange={handleCheckbox} />
-                            <span>Curious about FIMBY</span>
-                        </label>
-                        <label class="choice">
-                            <input type="checkbox" data-field="wantsResults" checked={wantsResults} onchange={handleCheckbox} />
-                            <span>Send me what other churches shared</span>
-                        </label>
-                    </fieldset>
+                        <div class="form-navigation">
+                            <template lwc:if={showBack}>
+                                <button class="nav-btn nav-back" type="button" onclick={handleBack} aria-label="Go back">
+                                    <lightning-icon icon-name="utility:chevronleft" size="xx-small"></lightning-icon>
+                                    <span>Back</span>
+                                </button>
+                            </template>
+                            <template lwc:else>
+                                <span></span>
+                            </template>
+                            <template lwc:if={showNext}>
+                                <button class="nav-btn nav-next" type="button" onclick={handleNext}>
+                                    <span>{nextLabel}</span>
+                                    <lightning-icon icon-name="utility:chevronright" size="xx-small"></lightning-icon>
+                                </button>
+                            </template>
+                            <template lwc:else>
+                                <button class="nav-btn nav-next" type="submit" disabled={submitDisabled}>
+                                    <template lwc:if={submitting}>Saving…</template>
+                                    <template lwc:else>Submit</template>
+                                </button>
+                            </template>
+                        </div>
+                    </form>
+                </section>
+            </template>
+        </main>
 
-                    <div class="form-navigation">
-                        <button type="submit" class="nav-next" disabled={submitDisabled}>
-                            <template lwc:if={submitting}>Saving…</template>
-                            <template lwc:else>Submit</template>
-                        </button>
+        <c-fimby-survey-footer></c-fimby-survey-footer>
+
+        <template lwc:if={modalOpen}>
+            <div class="note-backdrop" onclick={handleModalBackdrop} onkeydown={handleModalKeydown}>
+                <div
+                    class="note-modal"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="note-modal-title"
+                    onclick={stopModalClick}
+                >
+                    <h2 id="note-modal-title">{modalLabel}</h2>
+                    <label class="text-label" for="note-modal-field">A short note</label>
+                    <textarea
+                        id="note-modal-field"
+                        class="text-area"
+                        maxlength={modalMax}
+                        rows="4"
+                        value={modalDraft}
+                        oninput={handleModalInput}
+                    ></textarea>
+                    <p class="character-count">{modalCount}/255</p>
+                    <div class="form-navigation modal-nav">
+                        <button class="nav-btn nav-back" type="button" onclick={handleModalCancel}>Cancel</button>
+                        <button class="nav-btn nav-next" type="button" onclick={handleModalSave}>Save</button>
                     </div>
-                </form>
-            </section>
+                </div>
+            </div>
         </template>
     </div>
 </template>
