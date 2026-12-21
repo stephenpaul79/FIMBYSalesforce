@@ -374,12 +374,13 @@ export default class FimbyChurchSurvey extends LightningElement {
 
     _hideThemeChrome() {
         try {
+            document.documentElement.classList.add('fimby-survey-chrome');
             document.body.classList.add('fimby-survey-chrome');
             if (!themeChromeStyleReady) {
                 const style = document.createElement('style');
                 style.id = THEME_STYLE_ID;
                 style.textContent =
-                    'body.fimby-survey-chrome .site-header, body.fimby-survey-chrome .site-footer, body.fimby-survey-chrome .community_byo-scoped-header-and-footer__header-content, body.fimby-survey-chrome .community_byo-scoped-header-and-footer__footer-content { display: none !important; } body.fimby-survey-chrome, body.fimby-survey-chrome html { overflow: hidden; }';
+                    'html.fimby-survey-chrome, body.fimby-survey-chrome { overflow: hidden !important; height: 100%; } body.fimby-survey-chrome .site-header, body.fimby-survey-chrome .site-footer, body.fimby-survey-chrome .community_byo-scoped-header-and-footer__header-content, body.fimby-survey-chrome .community_byo-scoped-header-and-footer__footer-content { display: none !important; } body.fimby-survey-chrome .comm-section-container, body.fimby-survey-chrome .columns-content, body.fimby-survey-chrome .column-content { padding: 0 !important; margin: 0 !important; min-height: 0 !important; }';
                 document.head.appendChild(style);
                 themeChromeStyleReady = true;
             }
@@ -390,6 +391,7 @@ export default class FimbyChurchSurvey extends LightningElement {
 
     _restoreThemeChrome() {
         try {
+            document.documentElement.classList.remove('fimby-survey-chrome');
             document.body.classList.remove('fimby-survey-chrome');
         } catch {
             // Ignore restore failures on navigation.
