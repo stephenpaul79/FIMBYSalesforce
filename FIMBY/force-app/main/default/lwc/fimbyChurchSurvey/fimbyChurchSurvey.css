@@ -366,9 +366,11 @@ p {
 
 .fimby-info-footer .nav-btn {
     flex: 0 0 auto;
+    justify-content: center;
     min-width: 76px;
     min-height: 44px;
     padding: 8px 14px;
+    text-align: center;
 }
 
 @media (min-width: 640px) {
@@ -391,8 +393,9 @@ p {
     }
 
     .fimby-info-backdrop {
-        align-items: flex-start;
-        padding-top: 12px;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
     }
 
     .fimby-info-modal {
