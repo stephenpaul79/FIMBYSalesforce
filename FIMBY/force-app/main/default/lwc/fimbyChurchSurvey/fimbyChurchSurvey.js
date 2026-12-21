@@ -2,6 +2,7 @@ import { LightningElement, track } from 'lwc';
 import getSurveyContext from '@salesforce/apex/FimbyChurchSurveyController.getSurveyContext';
 import submitSurvey from '@salesforce/apex/FimbyChurchSurveyController.submitSurvey';
 import unsubscribe from '@salesforce/apex/FimbyChurchSurveyController.unsubscribe';
+import FIMBY_PLAY_FEATURE from '@salesforce/resourceUrl/FIMBY_Play_Feature';
 
 const FAMILIARITY = [
     'By name and by story',
@@ -161,6 +162,8 @@ export default class FimbyChurchSurvey extends LightningElement {
     @track modalLabel = '';
     @track modalDraft = '';
     @track modalMax = 255;
+    @track fimbyInfoOpen = false;
+    fimbyFeatureUrl = FIMBY_PLAY_FEATURE;
 
     @track neighbourFamiliarity = '';
     @track neighbourFamiliarityNote = '';
@@ -185,6 +188,8 @@ export default class FimbyChurchSurvey extends LightningElement {
     _modalTrigger = null;
     _modalNeedsFocus = false;
     _outcomeNeedsFill = false;
+    _fimbyInfoTrigger = null;
+    _fimbyInfoNeedsFocus = false;
 
     get showLoading() {
         return this.mode === 'loading';
@@ -383,6 +388,13 @@ export default class FimbyChurchSurvey extends LightningElement {
                 this._outcomeNeedsFill = false;
             }
         }
+        if (this.fimbyInfoOpen && this._fimbyInfoNeedsFocus) {
+            const closeBtn = this.template.querySelector('.fimby-info-close');
+            if (closeBtn) {
+                closeBtn.focus();
+                this._fimbyInfoNeedsFocus = false;
+            }
+        }
     }
 
     _lockLightMode() {
@@ -541,6 +553,47 @@ export default class FimbyChurchSurvey extends LightningElement {
 
     stopModalClick(event) {
         event.stopPropagation();
+    }
+
+    handleFimbyExplain(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (this.fimbyInfoOpen) {
+            return;
+        }
+        this._openFimbyInfo(event.currentTarget);
+    }
+
+    handleFimbyInfoKeydown(event) {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            this._closeFimbyInfo();
+        }
+    }
+
+    handleFimbyInfoBackdrop(event) {
+        if (event.target === event.currentTarget) {
+            this._closeFimbyInfo();
+        }
+    }
+
+    handleFimbyInfoClose() {
+        this._closeFimbyInfo();
+    }
+
+    _openFimbyInfo(trigger) {
+        this._fimbyInfoTrigger = trigger || this.template.activeElement;
+        this.fimbyInfoOpen = true;
+        this._fimbyInfoNeedsFocus = true;
+    }
+
+    _closeFimbyInfo() {
+        this.fimbyInfoOpen = false;
+        const trigger = this._fimbyInfoTrigger;
+        this._fimbyInfoTrigger = null;
+        if (trigger && typeof trigger.focus === 'function') {
+            trigger.focus();
+        }
     }
 
     _openNoteModal(field, label) {

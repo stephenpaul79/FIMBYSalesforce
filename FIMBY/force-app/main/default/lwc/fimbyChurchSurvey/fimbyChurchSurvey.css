@@ -280,6 +280,46 @@ p {
     margin-top: 8px;
 }
 
+.optin-lead {
+    margin: 0 0 12px;
+}
+
+.fimby-explain {
+    display: inline-block;
+    margin: 0;
+    padding: 8px 2px;
+    border: 0;
+    background: none;
+    color: var(--fimby-brand-teal, #3a7d8c);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    min-height: 44px;
+    vertical-align: baseline;
+}
+
+.fimby-explain:focus-visible {
+    outline: none;
+    box-shadow: var(--fimby-focus-ring);
+}
+
+.fimby-info-modal {
+    width: min(100%, 560px);
+}
+
+.fimby-info-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--fimby-radius-md, 12px);
+    margin: 0 0 12px;
+}
+
+.fimby-info-modal p {
+    margin: 0;
+}
+
 @media (min-width: 640px) {
     .choice-grid--two {
         grid-template-columns: 1fr 1fr;
