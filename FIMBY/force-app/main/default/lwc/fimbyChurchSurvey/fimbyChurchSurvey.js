@@ -412,6 +412,13 @@ export default class FimbyChurchSurvey extends LightningElement {
             }
         }
         this.template.host.classList.toggle('modal-open', this.modalOpen || this.fimbyInfoOpen);
+        if (this._pendingSmoothScroll) {
+            this._pendingSmoothScroll = false;
+            // Let the new question paint first so the upward scroll is visible.
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => this._runSmoothScrollToTop());
+            });
+        }
     }
 
     _lockLightMode() {
@@ -468,18 +475,25 @@ export default class FimbyChurchSurvey extends LightningElement {
     }
 
     _scrollToTop() {
+        this._pendingSmoothScroll = true;
+    }
+
+    _runSmoothScrollToTop() {
         try {
-            window.scrollTo(0, 0);
-            if (document.documentElement) {
-                document.documentElement.scrollTop = 0;
-            }
-            if (document.body) {
-                document.body.scrollTop = 0;
-            }
-            const main = document.querySelector('main');
-            if (main) {
-                main.scrollTop = 0;
-            }
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const behavior = reduceMotion ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, left: 0, behavior });
+            const scrollers = [
+                document.scrollingElement,
+                document.documentElement,
+                document.body,
+                document.querySelector('main')
+            ];
+            scrollers.forEach((el) => {
+                if (el && typeof el.scrollTo === 'function' && el.scrollTop > 0) {
+                    el.scrollTo({ top: 0, left: 0, behavior });
+                }
+            });
         } catch {
             // Scroll reset is best-effort on the guest page.
         }

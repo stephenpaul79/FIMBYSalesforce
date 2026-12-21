@@ -337,12 +337,14 @@ p {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
+    width: 100%;
     margin-top: 12px;
 }
 
 .store-badges {
     display: flex;
+    flex: 1 1 auto;
     flex-wrap: nowrap;
     align-items: center;
     gap: 6px;
@@ -351,15 +353,21 @@ p {
 
 .store-badges img {
     display: block;
-    height: 28px;
+    flex: 1 1 0;
+    min-width: 0;
     width: auto;
-    max-width: 42vw;
+    max-width: calc(50% - 3px);
+    height: auto;
+    max-height: 28px;
+    object-fit: contain;
     opacity: 0.62;
     pointer-events: none;
 }
 
 .fimby-info-footer .nav-btn {
-    flex-shrink: 0;
+    flex: 0 0 auto;
+    min-width: 76px;
+    min-height: 44px;
     padding: 8px 14px;
 }
 
