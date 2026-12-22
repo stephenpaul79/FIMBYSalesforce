@@ -67,6 +67,6 @@ Mailing address above satisfies CASL for Wave 1. Confirm From = `stephen@strathc
 ## Sending notes
 
 - Send by **Send_Wave** (start Wave 1); monitor replies and bounces.
-- Hook sits just before the ask ("Would you be open to sharing your insights?"). It is a free-form 1-2 sentence paragraph. Use "kindred spirits in the local church community" only for people directly doing neighbourhood/outreach work; use a less intimate opener ("I'm reaching out to a few church leaders...") for adjacent roles.
+- Hook sits just before the ask ("Would you be open to sharing your insights?"). It is a free-form 1-2 sentence paragraph. Use a modest opener: "I've been hoping to learn from churches already doing this kind of work, and ..." for people directly doing neighbourhood/outreach work, and "I'm reaching out to a few church leaders for their perspective, and ..." for adjacent roles. Details must come from the church's own public pages, with nothing personal, no dollar figures, and no stance language.
 - No CRA or LGBTQ stance data in the email.
 - Do **not** use the Experience Cloud Welcome HTML shell for this invite.
