@@ -12,9 +12,9 @@
 
 ## Subject line options (pick one for the Campaign)
 
-1. **Hoping to learn from you, Stephen (Strathcona Vineyard)** *(Recommended)*
-2. Neighbours, everyday life, and Sunday
-3. A short question about your congregation and your block
+1. **Neighbours, everyday life, and Sunday** *(Recommended — use on Campaign / org template)*
+2. A question about your congregation and the block
+3. How do your people and their neighbours share everyday life?
 
 ## Merge fields (Salesforce Lead)
 
