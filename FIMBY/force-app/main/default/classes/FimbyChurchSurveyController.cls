@@ -9,6 +9,7 @@ public without sharing class FimbyChurchSurveyController {
     private static final Integer RATE_WINDOW_MINUTES = 60;
     private static final Integer RATE_MAX = 10;
     private static final String LEAD_TYPE_CHURCH = 'Church_Outreach';
+    private static final String LEAD_SOURCE_RESPONDENT = 'Survey Respondent';
 
     private static final Set<String> EXCLUSIVE_BARRIERS = new Set<String>{
         'Not sure, we haven\'t talked about it'
@@ -33,7 +34,8 @@ public without sharing class FimbyChurchSurveyController {
         Map<String, Object> result = new Map<String, Object>{
             'anonymous' => true,
             'firstName' => null,
-            'churchName' => null
+            'churchName' => null,
+            'maskedEmail' => null
         };
         try {
             Lead leadRow = findLeadByToken(token);
@@ -43,6 +45,7 @@ public without sharing class FimbyChurchSurveyController {
             result.put('anonymous', false);
             result.put('firstName', leadRow.FirstName);
             result.put('churchName', leadRow.Company);
+            result.put('maskedEmail', maskEmail(leadRow.Email));
             return result;
         } catch (Exception e) {
             FimbyLogger.error('FimbyChurchSurveyController', 'getSurveyContext', e);
@@ -135,6 +138,31 @@ public without sharing class FimbyChurchSurveyController {
             response.Wants_FIMBY_Info__c = asBoolean(payload.get('wantsFimbyInfo'));
             response.Wants_Results__c = asBoolean(payload.get('wantsResults'));
 
+            String contactEmail = asString(payload.get('contactEmail'));
+            if (contactEmail != null) {
+                contactEmail = contactEmail.toLowerCase();
+                if (!isValidEmail(contactEmail)) {
+                    throw auraError('That email address does not look quite right. Please check it and try again.');
+                }
+                response.Contact_Email__c = contactEmail;
+            }
+            response.Contact_Name__c = clip(asString(payload.get('contactName')), MAX_OTHER);
+
+            Boolean wantsFollowUp =
+                response.Wants_Call__c == true ||
+                response.Wants_Results__c == true ||
+                response.Wants_FIMBY_Info__c == true;
+            if (wantsFollowUp && contactEmail != null) {
+                Lead respondent = findOrCreateRespondentLead(
+                    leadRow,
+                    contactEmail,
+                    response.Contact_Name__c
+                );
+                if (respondent != null) {
+                    response.Respondent_Lead__c = respondent.Id;
+                }
+            }
+
             insert as system response;
 
             if (leadRow != null) {
@@ -201,7 +229,7 @@ public without sharing class FimbyChurchSurveyController {
             return null;
         }
         List<Lead> rows = [
-            SELECT Id, FirstName, Company, HasOptedOutOfEmail, Survey_Token__c
+            SELECT Id, FirstName, Company, Email, HasOptedOutOfEmail, Survey_Token__c
             FROM Lead
             WHERE Survey_Token__c = :token.trim()
               AND FIMBY_Lead_Type__c = :LEAD_TYPE_CHURCH
@@ -283,6 +311,68 @@ public without sharing class FimbyChurchSurveyController {
             return (Boolean) value;
         }
         return 'true'.equalsIgnoreCase(String.valueOf(value));
+    }
+
+    /**
+     * Matches an open Lead by email or creates a Survey Respondent Lead so
+     * call/summary follow-ups land where Stephen already works. Returns null
+     * when the respondent confirmed the invited Lead's own address.
+     */
+    private static Lead findOrCreateRespondentLead(Lead invited, String email, String fullName) {
+        if (invited != null && String.isNotBlank(invited.Email) && invited.Email.equalsIgnoreCase(email)) {
+            return null;
+        }
+        List<Lead> existing = [
+            SELECT Id
+            FROM Lead
+            WHERE Email = :email
+              AND IsConverted = false
+            WITH SYSTEM_MODE
+            ORDER BY CreatedDate ASC
+            LIMIT 1
+        ];
+        if (!existing.isEmpty()) {
+            return existing[0];
+        }
+        String firstName = null;
+        String lastName = 'Survey respondent';
+        if (String.isNotBlank(fullName)) {
+            String trimmed = fullName.trim();
+            Integer space = trimmed.lastIndexOf(' ');
+            if (space > 0) {
+                firstName = trimmed.substring(0, space).trim();
+                lastName = trimmed.substring(space + 1).trim();
+            } else {
+                lastName = trimmed;
+            }
+        }
+        Lead created = new Lead(
+            FirstName = firstName,
+            LastName = lastName,
+            Email = email,
+            Company = invited != null && String.isNotBlank(invited.Company)
+                ? invited.Company
+                : '[Not provided]',
+            LeadSource = LEAD_SOURCE_RESPONDENT,
+            Description = 'Added from the Church Connection Survey follow-up options.'
+        );
+        insert as system created;
+        return created;
+    }
+
+    private static String maskEmail(String email) {
+        if (String.isBlank(email) || !email.contains('@')) {
+            return null;
+        }
+        Integer at = email.lastIndexOf('@');
+        if (at < 1) {
+            return null;
+        }
+        return email.substring(0, 1) + '***' + email.substring(at);
+    }
+
+    private static Boolean isValidEmail(String email) {
+        return Pattern.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$', email) && email.length() <= 254;
     }
 
     private static String clip(String value, Integer maxLen) {

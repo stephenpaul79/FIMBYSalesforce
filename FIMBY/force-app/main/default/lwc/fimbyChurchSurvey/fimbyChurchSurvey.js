@@ -195,6 +195,10 @@ export default class FimbyChurchSurvey extends LightningElement {
     @track wantsCall = false;
     @track wantsFimbyInfo = false;
     @track wantsResults = false;
+    @track maskedEmail = '';
+    @track contactEditing = false;
+    @track contactName = '';
+    @track contactEmail = '';
 
     _token = '';
     _modalTrigger = null;
@@ -376,6 +380,26 @@ export default class FimbyChurchSurvey extends LightningElement {
     get showNext() {
         return !this.isLastStep;
     }
+    get showContactBlock() {
+        return this.isOptin && (this.wantsCall || this.wantsResults || this.wantsFimbyInfo);
+    }
+    get hasKnownEmail() {
+        return !!this.maskedEmail;
+    }
+    get showContactSummary() {
+        return this.hasKnownEmail && !this.contactEditing;
+    }
+    get showContactForm() {
+        return !this.hasKnownEmail || this.contactEditing;
+    }
+    get showContactCancel() {
+        return this.hasKnownEmail && this.contactEditing;
+    }
+    get contactFormLead() {
+        return this.hasKnownEmail
+            ? 'Who should we reach instead? Add their name and email.'
+            : 'So we know where to send it, please add your name and email.';
+    }
 
     connectedCallback() {
         this._lockLightMode();
@@ -450,6 +474,7 @@ export default class FimbyChurchSurvey extends LightningElement {
             this.anonymous = ctx.anonymous === true;
             this.firstName = ctx.firstName || '';
             this.churchName = ctx.churchName || '';
+            this.maskedEmail = ctx.maskedEmail || '';
             this.mode = 'form';
         } catch {
             this.anonymous = true;
@@ -578,6 +603,22 @@ export default class FimbyChurchSurvey extends LightningElement {
         this[field] = event.target.checked;
     }
 
+    handleContactChange() {
+        this.contactEditing = true;
+    }
+
+    handleContactCancel() {
+        this.contactEditing = false;
+        this.contactName = '';
+        this.contactEmail = '';
+        this.errorMessage = '';
+    }
+
+    handleContactInput(event) {
+        const field = event.target.dataset.field;
+        this[field] = event.target.value;
+    }
+
     handleOpenNote() {
         const step = this.currentStep;
         const field = OTHER_FIELD[step.field];
@@ -693,8 +734,31 @@ export default class FimbyChurchSurvey extends LightningElement {
         this._doSubmit();
     }
 
+    _contactIssue() {
+        if (!this.showContactBlock || !this.showContactForm) {
+            return '';
+        }
+        const email = (this.contactEmail || '').trim();
+        if (!email) {
+            return this.hasKnownEmail
+                ? 'Please add the email you would like us to use, or choose Keep this email.'
+                : 'Please add an email so we can reach you.';
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return 'That email address does not look quite right. Please check it and try again.';
+        }
+        return '';
+    }
+
     async _doSubmit() {
         this.errorMessage = '';
+        const contactIssue = this._contactIssue();
+        if (contactIssue) {
+            this.errorMessage = contactIssue;
+            this._scrollToTop();
+            return;
+        }
+        const sendContact = this.showContactBlock && this.showContactForm;
         this.submitting = true;
         const payload = {
             neighbourFamiliarity: this.neighbourFamiliarity || null,
@@ -715,7 +779,9 @@ export default class FimbyChurchSurvey extends LightningElement {
             kingdomHopeNotice: this.kingdomHopeNotice || null,
             wantsCall: this.wantsCall,
             wantsFimbyInfo: this.wantsFimbyInfo,
-            wantsResults: this.wantsResults
+            wantsResults: this.wantsResults,
+            contactName: sendContact ? (this.contactName || '').trim() || null : null,
+            contactEmail: sendContact ? (this.contactEmail || '').trim() || null : null
         };
         try {
             await submitSurvey({

@@ -123,3 +123,9 @@ If your neighbourhood looked a little more like the kingdom of God, what's one t
 ## Object
 
 Responses store on `Church_Survey_Response__c` (lookup Lead optional, lookup Campaign, `Submitted_At__c`).
+
+### Follow-up contact (final page)
+
+When any opt-in is ticked, the final page shows the invited Lead's email masked (`r***@church.org`) with a **Change** button; anonymous respondents get name + email fields directly. Saved as `Contact_Name__c` / `Contact_Email__c`.
+
+If the email differs from the invited Lead's, a **new Lead** is created first (`LeadSource = Survey Respondent`, Company copied from the invited Lead or `[Not provided]`, no `FIMBY_Lead_Type__c` so it stays out of outreach waves), reused on matching email, and linked via `Respondent_Lead__c`. `Lead__c` always remains the invited Lead.

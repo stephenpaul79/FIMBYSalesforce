@@ -210,6 +210,47 @@ p {
     font-size: 16px;
 }
 
+.contact-block {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--fimby-border-subtle, #e6ddd2);
+}
+
+.contact-summary {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    color: var(--fimby-text-primary, #4a4a4a);
+}
+
+.contact-lead {
+    margin: 0 0 8px;
+}
+
+.contact-block .text-label {
+    margin-top: 10px;
+}
+
+.text-input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--fimby-border-default, #d9d0c5);
+    border-radius: var(--fimby-radius-md, 12px);
+    background-color: var(--fimby-surface-input, #ffffff);
+    color: var(--fimby-text-primary, #4a4a4a);
+    font: inherit;
+    font-size: 16px;
+}
+
+.text-input:focus-visible {
+    outline: none;
+    box-shadow: var(--fimby-focus-ring);
+}
+
 .form-navigation {
     display: flex;
     align-items: center;

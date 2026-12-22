@@ -39,6 +39,7 @@ private class FimbyChurchSurveyControllerTest {
         System.assertEquals(false, ctx.get('anonymous'));
         System.assertEquals('Rhian', ctx.get('firstName'));
         System.assertEquals('St. Andrew\'s-Wesley United Church', ctx.get('churchName'));
+        System.assertEquals('c***@example.com', ctx.get('maskedEmail'));
     }
 
     @IsTest
@@ -143,6 +144,132 @@ private class FimbyChurchSurveyControllerTest {
         Map<String, Object> result = FimbyChurchSurveyController.unsubscribe('missing');
         Test.stopTest();
         System.assertEquals(true, result.get('success'));
+    }
+
+    private static String contactPayload(String email, String name, Boolean wantsCall) {
+        return JSON.serialize(new Map<String, Object>{
+            'neighbourFamiliarity' => 'By name and by story',
+            'wantsCall' => wantsCall,
+            'wantsResults' => false,
+            'wantsFimbyInfo' => false,
+            'contactEmail' => email,
+            'contactName' => name
+        });
+    }
+
+    @IsTest
+    static void submitSurvey_changedContactCreatesRespondentLead() {
+        Lead invited = getLead();
+        Test.startTest();
+        FimbyChurchSurveyController.submitSurvey(
+            invited.Survey_Token__c,
+            contactPayload('Pat.Lee@example.org', 'Pat Lee', true)
+        );
+        Test.stopTest();
+
+        Lead respondent = [
+            SELECT Id, FirstName, LastName, Email, Company, LeadSource, FIMBY_Lead_Type__c
+            FROM Lead
+            WHERE Email = 'pat.lee@example.org'
+            LIMIT 1
+        ];
+        System.assertEquals('Pat', respondent.FirstName);
+        System.assertEquals('Lee', respondent.LastName);
+        System.assertEquals('Survey Respondent', respondent.LeadSource);
+        System.assertEquals(invited.Company, respondent.Company);
+        System.assertEquals(null, respondent.FIMBY_Lead_Type__c, 'Must stay out of church outreach waves');
+
+        Church_Survey_Response__c response = [
+            SELECT Lead__c, Respondent_Lead__c, Contact_Email__c, Contact_Name__c
+            FROM Church_Survey_Response__c
+            WHERE Respondent_Lead__c = :respondent.Id
+            LIMIT 1
+        ];
+        System.assertEquals(invited.Id, response.Lead__c);
+        System.assertEquals('pat.lee@example.org', response.Contact_Email__c);
+        System.assertEquals('Pat Lee', response.Contact_Name__c);
+    }
+
+    @IsTest
+    static void submitSurvey_reusesLeadWithSameEmail() {
+        Lead invited = getLead();
+        Test.startTest();
+        FimbyChurchSurveyController.submitSurvey(
+            invited.Survey_Token__c,
+            contactPayload('pat.lee@example.org', 'Pat Lee', true)
+        );
+        FimbyChurchSurveyController.submitSurvey(
+            invited.Survey_Token__c,
+            contactPayload('PAT.LEE@example.org', 'Pat Lee', true)
+        );
+        Test.stopTest();
+        System.assertEquals(
+            1,
+            [SELECT COUNT() FROM Lead WHERE Email = 'pat.lee@example.org'],
+            'Same email should not create a second Lead'
+        );
+    }
+
+    @IsTest
+    static void submitSurvey_sameEmailAsInvitedLeadCreatesNothing() {
+        Lead invited = getLead();
+        Test.startTest();
+        FimbyChurchSurveyController.submitSurvey(
+            invited.Survey_Token__c,
+            contactPayload('church-survey-test@example.com', 'Rhian Walker', true)
+        );
+        Test.stopTest();
+        Church_Survey_Response__c response = [
+            SELECT Respondent_Lead__c
+            FROM Church_Survey_Response__c
+            WHERE Lead__c = :invited.Id
+            LIMIT 1
+        ];
+        System.assertEquals(null, response.Respondent_Lead__c);
+    }
+
+    @IsTest
+    static void submitSurvey_anonymousContactUsesPlaceholderCompany() {
+        Test.startTest();
+        FimbyChurchSurveyController.submitSurvey(
+            null,
+            contactPayload('someone@example.net', 'Cher', true)
+        );
+        Test.stopTest();
+        Lead respondent = [
+            SELECT LastName, FirstName, Company, LeadSource
+            FROM Lead
+            WHERE Email = 'someone@example.net'
+            LIMIT 1
+        ];
+        System.assertEquals('Cher', respondent.LastName);
+        System.assertEquals(null, respondent.FirstName);
+        System.assertEquals('[Not provided]', respondent.Company);
+        System.assertEquals('Survey Respondent', respondent.LeadSource);
+    }
+
+    @IsTest
+    static void submitSurvey_noFollowUpTickedSkipsLead() {
+        Test.startTest();
+        FimbyChurchSurveyController.submitSurvey(
+            null,
+            contactPayload('quiet@example.net', 'Quiet Person', false)
+        );
+        Test.stopTest();
+        System.assertEquals(0, [SELECT COUNT() FROM Lead WHERE Email = 'quiet@example.net']);
+    }
+
+    @IsTest
+    static void submitSurvey_invalidEmailFails() {
+        Boolean threw = false;
+        Test.startTest();
+        try {
+            FimbyChurchSurveyController.submitSurvey(null, contactPayload('not-an-email', 'X', true));
+        } catch (AuraHandledException e) {
+            threw = true;
+        }
+        Test.stopTest();
+        System.assert(threw, 'Bad email should throw');
     }
 
     @IsTest
