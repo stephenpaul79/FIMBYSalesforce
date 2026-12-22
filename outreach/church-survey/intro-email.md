@@ -31,11 +31,11 @@
 
 Hi {!Lead.FirstName},
 
-{!Lead.Personalization_Hook__c}
-
 My name is Stephen Rathjen. I'm a part of the Strathcona Vineyard, a small church in the DTES. I also serve on its board. I've been in this neighbourhood a long time, and I know that community doesn't come easy. Our busy lives make it easy to stay in our own lanes, and for some there can be a real gap connecting with others outside of Sundays.
 
 As we have wrestled with this, and hoped for more, I've been wondering how other congregations and the neighbours around them share everyday life outside Sundays: borrowing, lending, asking, offering, trusting one another. What do they see working? What gets in the way?
+
+{!Lead.Personalization_Hook__c}
 
 Would you be open to sharing your insights? If you have a few quiet minutes, I would be grateful. I put together a few questions, mostly checkboxes, with room for a line in your own words if something matters. No rush; here's the link:
 
@@ -64,15 +64,9 @@ Vancouver, BC V6A 1V2
 
 Mailing address above satisfies CASL for Wave 1. Confirm From = `stephen@strathconavineyard.com`.
 
-## Optional hook bridge
-
-After the hook, if needed:
-
-That's exactly the kind of connection I'm trying to understand better, in the congregation and on the block.
-
 ## Sending notes
 
 - Send by **Send_Wave** (start Wave 1); monitor replies and bounces.
-- Hook stays **one sentence**; proofread each row before import.
+- Hook sits just before the ask ("Would you be open to sharing your insights?"). It is a free-form 1-2 sentence paragraph. Use "kindred spirits in the local church community" only for people directly doing neighbourhood/outreach work; use a less intimate opener ("I'm reaching out to a few church leaders...") for adjacent roles.
 - No CRA or LGBTQ stance data in the email.
 - Do **not** use the Experience Cloud Welcome HTML shell for this invite.
