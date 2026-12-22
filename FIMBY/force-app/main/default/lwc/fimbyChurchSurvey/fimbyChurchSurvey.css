@@ -229,8 +229,15 @@ p {
     margin: 0 0 8px;
 }
 
-.contact-block .text-label {
-    margin-top: 10px;
+.contact-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.contact-field .text-label {
+    margin-top: 0;
+    margin-bottom: 6px;
 }
 
 .text-input {
@@ -417,6 +424,11 @@ p {
 @media (min-width: 640px) {
     .choice-grid--two {
         grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-fields {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
     }
 
     .survey-main {

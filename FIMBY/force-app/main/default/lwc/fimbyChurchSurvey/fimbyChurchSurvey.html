@@ -134,7 +134,7 @@
                                     </label>
                                     <label class="choice">
                                         <input type="checkbox" data-field="wantsFimbyInfo" checked={wantsFimbyInfo} onchange={handleCheckbox} />
-                                        <span>Curious about <button type="button" class="fimby-explain" aria-haspopup="dialog" aria-expanded={fimbyInfoOpen} onclick={handleFimbyExplain} onmouseenter={handleFimbyExplain}>FIMBY.com</button></span>
+                                        <span>Curious about <button type="button" class="fimby-explain" aria-haspopup="dialog" aria-expanded={fimbyInfoOpen} onclick={handleFimbyExplain}>FIMBY.com</button></span>
                                     </label>
                                 </div>
                                 <template lwc:if={showContactBlock}>
@@ -147,28 +147,34 @@
                                         </template>
                                         <template lwc:if={showContactForm}>
                                             <p class="muted contact-lead">{contactFormLead}</p>
-                                            <label class="text-label" for="contact-name">Name <span class="optional">(optional)</span></label>
-                                            <input
-                                                id="contact-name"
-                                                class="text-input"
-                                                type="text"
-                                                maxlength="255"
-                                                autocomplete="name"
-                                                data-field="contactName"
-                                                value={contactName}
-                                                oninput={handleContactInput}
-                                            />
-                                            <label class="text-label" for="contact-email">Email</label>
-                                            <input
-                                                id="contact-email"
-                                                class="text-input"
-                                                type="email"
-                                                maxlength="254"
-                                                autocomplete="email"
-                                                data-field="contactEmail"
-                                                value={contactEmail}
-                                                oninput={handleContactInput}
-                                            />
+                                            <div class="contact-fields">
+                                                <div class="contact-field">
+                                                    <label class="text-label" for="contact-name">Name <span class="optional">(optional)</span></label>
+                                                    <input
+                                                        id="contact-name"
+                                                        class="text-input"
+                                                        type="text"
+                                                        maxlength="255"
+                                                        autocomplete="name"
+                                                        data-field="contactName"
+                                                        value={contactName}
+                                                        oninput={handleContactInput}
+                                                    />
+                                                </div>
+                                                <div class="contact-field">
+                                                    <label class="text-label" for="contact-email">Email</label>
+                                                    <input
+                                                        id="contact-email"
+                                                        class="text-input"
+                                                        type="email"
+                                                        maxlength="254"
+                                                        autocomplete="email"
+                                                        data-field="contactEmail"
+                                                        value={contactEmail}
+                                                        oninput={handleContactInput}
+                                                    />
+                                                </div>
+                                            </div>
                                             <template lwc:if={showContactCancel}>
                                                 <button type="button" class="edit-link" onclick={handleContactCancel}>Keep this email</button>
                                             </template>
