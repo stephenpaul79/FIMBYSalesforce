@@ -54,15 +54,15 @@ PS: I've been building a neighbour-connecting tool called FIMBY (https://fimby.c
 
 ---
 
-FIMBY / Stephen Rathjen
-[CASL: add street address before Wave 1]
-[City, Province, Postal code]
+Strathcona Vineyard
+499 E Pender Street
+Vancouver, BC V6A 1V2
 
 ---
 
 ## CASL footer
 
-Replace the bracketed address lines above with the real mailing address before send. Confirm From = `stephen@strathconavineyard.com`.
+Mailing address above satisfies CASL for Wave 1. Confirm From = `stephen@strathconavineyard.com`.
 
 ## Optional hook bridge
 
