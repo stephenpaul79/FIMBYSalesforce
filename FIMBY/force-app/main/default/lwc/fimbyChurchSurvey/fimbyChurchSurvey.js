@@ -145,10 +145,18 @@ const STEPS = [
         noteTrigger: 'Other',
         noteLabel: 'Other'
     },
+    {
+        id: 'q8',
+        kind: 'text',
+        field: 'kingdomHopeNotice',
+        prompt:
+            'If your neighbourhood looked a little more like the kingdom of God, what\'s one thing you\'d notice?',
+        optional: true
+    },
     { id: 'optin', kind: 'optin' }
 ];
 
-const QUESTION_COUNT = 8;
+const QUESTION_COUNT = 9;
 
 export default class FimbyChurchSurvey extends LightningElement {
     @track mode = 'loading';
@@ -181,6 +189,7 @@ export default class FimbyChurchSurvey extends LightningElement {
     @track approachesTried = [];
     @track approachesTriedOther = '';
     @track approachesOutcome = '';
+    @track kingdomHopeNotice = '';
     @track lookingForNewWays = '';
     @track lookingForNewWaysOther = '';
     @track wantsCall = false;
@@ -190,7 +199,7 @@ export default class FimbyChurchSurvey extends LightningElement {
     _token = '';
     _modalTrigger = null;
     _modalNeedsFocus = false;
-    _outcomeNeedsFill = false;
+    _textNeedsFill = false;
     _fimbyInfoTrigger = null;
     _fimbyInfoNeedsFocus = false;
 
@@ -335,11 +344,15 @@ export default class FimbyChurchSurvey extends LightningElement {
     get otherLinkLabel() {
         return this.otherSummary ? 'Edit other' : 'Add other';
     }
-    get outcomeCount() {
-        return (this.approachesOutcome || '').length;
+    get textCharCount() {
+        const field = this.currentStep.field;
+        if (!field || !this.isTextStep) {
+            return 0;
+        }
+        return (this[field] || '').length;
     }
-    get outcomeCountClass() {
-        const len = this.outcomeCount;
+    get textCharCountClass() {
+        const len = this.textCharCount;
         if (len >= 500) {
             return 'character-count at-limit';
         }
@@ -397,11 +410,12 @@ export default class FimbyChurchSurvey extends LightningElement {
                 this._modalNeedsFocus = false;
             }
         }
-        if (this.isTextStep && this._outcomeNeedsFill) {
-            const outcome = this.template.querySelector('#outcome');
-            if (outcome) {
-                outcome.value = this.approachesOutcome || '';
-                this._outcomeNeedsFill = false;
+        if (this.isTextStep && this._textNeedsFill) {
+            const field = this.currentStep.field;
+            const textArea = this.template.querySelector('#survey-text');
+            if (textArea && field) {
+                textArea.value = this[field] || '';
+                this._textNeedsFill = false;
             }
         }
         if (this.fimbyInfoOpen && this._fimbyInfoNeedsFocus) {
@@ -457,7 +471,7 @@ export default class FimbyChurchSurvey extends LightningElement {
         if (this.stepIndex > 0) {
             this.stepIndex = this._adjacentStepIndex(-1);
             this.errorMessage = '';
-            this._outcomeNeedsFill = this.isTextStep;
+            this._textNeedsFill = this.isTextStep;
             this._scrollToTop();
         }
     }
@@ -469,7 +483,7 @@ export default class FimbyChurchSurvey extends LightningElement {
             }
             this.stepIndex = this._adjacentStepIndex(1);
             this.errorMessage = '';
-            this._outcomeNeedsFill = this.isTextStep;
+            this._textNeedsFill = this.isTextStep;
             this._scrollToTop();
         }
     }
@@ -552,8 +566,11 @@ export default class FimbyChurchSurvey extends LightningElement {
         }
     }
 
-    handleOutcome(event) {
-        this.approachesOutcome = event.target.value;
+    handleTextInput(event) {
+        const field = this.currentStep.field;
+        if (field) {
+            this[field] = event.target.value;
+        }
     }
 
     handleCheckbox(event) {
@@ -695,6 +712,7 @@ export default class FimbyChurchSurvey extends LightningElement {
             approachesOutcome: this.approachesOutcome || null,
             lookingForNewWays: this.lookingForNewWays || null,
             lookingForNewWaysOther: this.lookingForNewWaysOther || null,
+            kingdomHopeNotice: this.kingdomHopeNotice || null,
             wantsCall: this.wantsCall,
             wantsFimbyInfo: this.wantsFimbyInfo,
             wantsResults: this.wantsResults

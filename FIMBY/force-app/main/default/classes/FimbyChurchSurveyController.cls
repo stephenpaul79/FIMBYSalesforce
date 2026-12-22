@@ -127,6 +127,10 @@ public without sharing class FimbyChurchSurveyController {
                 asString(payload.get('lookingForNewWaysOther')),
                 MAX_OTHER
             );
+            response.Kingdom_Hope_Notice__c = clip(
+                asString(payload.get('kingdomHopeNotice')),
+                MAX_OUTCOME
+            );
             response.Wants_Call__c = asBoolean(payload.get('wantsCall'));
             response.Wants_FIMBY_Info__c = asBoolean(payload.get('wantsFimbyInfo'));
             response.Wants_Results__c = asBoolean(payload.get('wantsResults'));

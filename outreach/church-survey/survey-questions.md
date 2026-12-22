@@ -106,6 +106,10 @@ Are you looking for new ways to encourage relationships between your people and 
 - Not right now
 - Other → `Looking_For_New_Ways_Other__c`
 
+### 8. Kingdom hope — `Kingdom_Hope_Notice__c` Long Text (UI ~500 chars)
+
+If your neighbourhood looked a little more like the kingdom of God, what's one thing you'd notice? *(optional)*
+
 ### Opt-ins (checkboxes)
 
 | Label | Field |

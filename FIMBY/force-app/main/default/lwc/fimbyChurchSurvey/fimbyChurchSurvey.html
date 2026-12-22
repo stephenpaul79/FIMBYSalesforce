@@ -15,7 +15,7 @@
             <template lwc:if={showThanks}>
                 <section class="card status-card" aria-labelledby="thanks-title">
                     <h1 id="thanks-title">Thank you</h1>
-                    <p>Your answers help us listen well to how congregations and neighbours share everyday life.</p>
+                    <p>It means a lot to get a glimpse into your church family. Small acts of love and vulnerability tend to spark the same in others, and stories like yours help them spread.</p>
                     <p class="muted">If you asked for a call or a summary, Stephen will be in touch.</p>
                 </section>
             </template>
@@ -106,15 +106,15 @@
                         <template lwc:if={isTextStep}>
                             <div class="q">
                                 <div class="field-label-row">
-                                    <label id="text-title" class="text-step-label" for="outcome">{currentPrompt} <span class="optional">(optional)</span></label>
-                                    <span class={outcomeCountClass}>{outcomeCount}/500</span>
+                                    <label id="text-title" class="text-step-label" for="survey-text">{currentPrompt} <span class="optional">(optional)</span></label>
+                                    <span class={textCharCountClass}>{textCharCount}/500</span>
                                 </div>
                                 <textarea
-                                    id="outcome"
+                                    id="survey-text"
                                     class="text-area"
                                     maxlength="500"
                                     rows="5"
-                                    oninput={handleOutcome}
+                                    oninput={handleTextInput}
                                 ></textarea>
                             </div>
                         </template>
@@ -206,7 +206,7 @@
                 >
                     <img class="fimby-info-image" src={fimbyFeatureUrl} alt="Neighbours sharing everyday help in a FIMBY neighbourhood" />
                     <h2 id="fimby-info-title">What is FIMBY.com?</h2>
-                    <p>FIMBY.com is an experiment in neighbouring, created by a member of the Strathcona Vineyard congregation.</p>
+                    <p>FIMBY.com is an experiment in neighbouring, created by a member of the Strathcona Vineyard congregation. It started with a simple hope: neighbours who were strangers becoming people who can call on one another.</p>
                     <p>It is a hyper-local neighbourhood tool for everyday help: asking, offering, lending, and staying in touch with the people nearby, both inside and outside the church.</p>
                     <div class="fimby-info-footer">
                         <div class="store-badges">

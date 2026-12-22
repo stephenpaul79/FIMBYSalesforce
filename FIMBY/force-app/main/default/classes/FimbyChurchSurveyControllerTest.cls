@@ -64,6 +64,7 @@ private class FimbyChurchSurveyControllerTest {
             'approachesTried' => new List<String>{ 'Not yet' },
             'approachesOutcome' => 'Still figuring it out.',
             'lookingForNewWays' => 'Open to ideas',
+            'kingdomHopeNotice' => 'People would know each other by name on the block.',
             'wantsCall' => true,
             'wantsFimbyInfo' => false,
             'wantsResults' => true
@@ -76,7 +77,7 @@ private class FimbyChurchSurveyControllerTest {
         Test.stopTest();
         System.assertEquals(true, result.get('success'));
         Church_Survey_Response__c response = [
-            SELECT Lead__c, Everyday_Life_Barriers__c, Approaches_Tried__c, Wants_Call__c
+            SELECT Lead__c, Everyday_Life_Barriers__c, Approaches_Tried__c, Kingdom_Hope_Notice__c, Wants_Call__c
             FROM Church_Survey_Response__c
             WHERE Lead__c = :leadRow.Id
             LIMIT 1
@@ -84,6 +85,10 @@ private class FimbyChurchSurveyControllerTest {
         System.assertEquals(leadRow.Id, response.Lead__c);
         System.assertEquals('Not sure, we haven\'t talked about it', response.Everyday_Life_Barriers__c);
         System.assertEquals('Not yet', response.Approaches_Tried__c);
+        System.assertEquals(
+            'People would know each other by name on the block.',
+            response.Kingdom_Hope_Notice__c
+        );
         System.assertEquals(true, response.Wants_Call__c);
     }
 
