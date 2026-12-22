@@ -541,7 +541,7 @@ export default class FimbyChurchSurvey extends LightningElement {
     _adjacentStepIndex(direction) {
         let next = this.stepIndex + direction;
         const step = STEPS[next];
-        if (step && step.kind === 'text' && this.skipOutcomeStep) {
+        if (this.skipOutcomeStep && step && step.id === 'q6b') {
             next += direction;
         }
         return next;
